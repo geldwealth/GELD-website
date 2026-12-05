@@ -53,6 +53,23 @@
   transition: opacity 0.2s ease;
 }
 
+.brandName {
+  margin-left: 12px;
+  padding-left: 12px;
+  border-left: 1px solid rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.headerDark .brandName {
+  color: #0a0602;
+  border-left-color: rgba(10, 6, 2, 0.35);
+}
+
 .logoLink:hover .logoG {
   animation: logoSpin 1.2s linear infinite;
 }
@@ -380,6 +397,12 @@
     width: auto;
   }
 
+  .brandName {
+    font-size: 20px;
+    margin-left: 10px;
+    padding-left: 10px;
+  }
+
   .mobileMenu {
     top: 84px;
     max-height: calc(100vh - 104px);
@@ -399,6 +422,12 @@
 
   .logoText {
     height: 22px;
+  }
+
+  .brandName {
+    font-size: 18px;
+    margin-left: 8px;
+    padding-left: 8px;
   }
 
   .contactBtn {
