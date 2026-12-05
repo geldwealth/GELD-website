@@ -144,6 +144,7 @@ export default function Header() {
             priority
             sizes="(max-width: 768px) 100px, 140px"
           />
+          <span className={styles.brandName}>GELD</span>
         </div>
       </Link>
 
