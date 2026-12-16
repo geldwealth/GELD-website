@@ -42,7 +42,30 @@ export async function POST(request: Request) {
   const smtpHost = process.env.SMTP_HOST;
   const smtpUser = process.env.SMTP_USER;
   const smtpPassword = process.env.SMTP_PASSWORD;
+  const host = request.headers.get("x-geld-source") || request.headers.get("host") || "lp.geldwealth.com";
+
   if (!smtpHost || !smtpUser || !smtpPassword) {
+    // The lp.geldwealth.com app has no email login of its own: hand the
+    // registration to the main site, which sends the email.
+    if (request.headers.get("x-geld-forwarded") !== "1") {
+      try {
+        const res = await fetch("https://www.geldwealth.com/api/register", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-geld-forwarded": "1",
+            "x-geld-source": host,
+          },
+          body: JSON.stringify({ name, email, phone, interestedTopic: topic }),
+          cache: "no-store",
+        });
+        const data = await res.json().catch(() => ({}));
+        return NextResponse.json(data, { status: res.status });
+      } catch (error) {
+        console.error("Failed to forward webinar registration:", error);
+        return NextResponse.json({ error: "Failed to send. Please try again." }, { status: 502 });
+      }
+    }
     console.error("Webinar registration misconfigured: missing SMTP environment variables.");
     return NextResponse.json(
       { error: "Registration is temporarily unavailable. Please try again later." },
@@ -51,7 +74,6 @@ export async function POST(request: Request) {
   }
 
   const recipient = process.env.CONTACT_EMAIL?.trim() || CONTACT_EMAIL;
-  const host = request.headers.get("host") || "lp.geldwealth.com";
 
   try {
     const transporter = nodemailer.createTransport({
