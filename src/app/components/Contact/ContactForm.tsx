@@ -21,7 +21,7 @@ import {
   type ContactFieldErrors,
   type ContactFieldKey,
 } from "@/app/lib/contactValidation";
-import { submitContactForm } from "@/app/lib/submitContactForm";
+import { contactWhatsAppText, savePendingWhatsApp, whatsappUrl } from "@/app/lib/whatsapp";
 
 import styles from "../../contact/page.module.css";
 
@@ -90,24 +90,21 @@ export default function ContactForm({
       return;
     }
 
+    // The details go to GELD on WhatsApp (the email login stopped working).
+    // The thank-you page opens WhatsApp with this message typed in.
     setIsSubmitting(true);
-
-    try {
-      const result = await submitContactForm({
-        name: name.trim(),
-        email: email.trim(),
-        phone: phone.trim(),
-        message: message.trim(),
-        source,
-        intent: context.id,
-      });
-      persistContactIntent(result.intent);
-      router.push(thankYouPageHref(result.intent));
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to send message. Please try again.");
-    } finally {
-      setIsSubmitting(false);
-    }
+    savePendingWhatsApp(
+      whatsappUrl(
+        contactWhatsAppText(context, {
+          name: name.trim(),
+          email: email.trim(),
+          phone: phone.trim(),
+          message: message.trim(),
+        })
+      )
+    );
+    persistContactIntent(context.id);
+    router.push(thankYouPageHref(context.id));
   };
 
   return (
@@ -241,8 +238,9 @@ export default function ContactForm({
         </div>
 
         <button type="submit" className={styles.submitBtn} disabled={isSubmitting}>
-          {isSubmitting ? "Sending..." : "Send Message"}
+          {isSubmitting ? "Opening WhatsApp..." : "Send on WhatsApp"}
         </button>
+        <p className={styles.waNote}>Opens WhatsApp with your details typed in, ready to send.</p>
         {error ? <p className={styles.errorText}>{error}</p> : null}
       </form>
     </>

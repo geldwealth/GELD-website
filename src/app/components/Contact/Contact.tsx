@@ -3,7 +3,7 @@
 import React, { useState, forwardRef, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import styles from "./Contact.module.css";
-import { thankYouPageHref } from "../../lib/contactContext";
+import { getContactIntent, thankYouPageHref } from "../../lib/contactContext";
 import {
   CONTACT_LIMITS,
   EMAIL_PATTERN,
@@ -15,7 +15,7 @@ import {
   type ContactFieldErrors,
   type ContactFieldKey,
 } from "../../lib/contactValidation";
-import { submitContactForm } from "../../lib/submitContactForm";
+import { contactWhatsAppText, savePendingWhatsApp, whatsappUrl } from "../../lib/whatsapp";
 
 interface ContactProps {
   // Optional props
@@ -93,23 +93,20 @@ const Contact = forwardRef<HTMLElement, ContactProps>((props, ref) => {
       return;
     }
 
+    // The details go to GELD on WhatsApp (the email login stopped working).
+    // The thank-you page opens WhatsApp with this message typed in.
     setIsSubmitting(true);
-
-    try {
-      const result = await submitContactForm({
-        name: name.trim(),
-        email: email.trim(),
-        phone: phone.trim(),
-        message: message.trim(),
-        source: "home-page",
-        intent: "home",
-      });
-      router.push(thankYouPageHref(result.intent));
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to send message. Please try again.");
-    } finally {
-      setIsSubmitting(false);
-    }
+    savePendingWhatsApp(
+      whatsappUrl(
+        contactWhatsAppText(getContactIntent("home"), {
+          name: name.trim(),
+          email: email.trim(),
+          phone: phone.trim(),
+          message: message.trim(),
+        })
+      )
+    );
+    router.push(thankYouPageHref("home"));
   };
 
   return (
@@ -246,8 +243,9 @@ const Contact = forwardRef<HTMLElement, ContactProps>((props, ref) => {
             </div>
 
             <button type="submit" className={styles.submitBtn} disabled={isSubmitting}>
-              {isSubmitting ? "Sending..." : "Send Message"}
+              {isSubmitting ? "Opening WhatsApp..." : "Send on WhatsApp"}
             </button>
+            <p className={styles.waNote}>Opens WhatsApp with your details typed in, ready to send.</p>
             {error && <p className={styles.errorText}>{error}</p>}
           </form>
         </div>

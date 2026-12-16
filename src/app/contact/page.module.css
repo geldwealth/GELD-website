@@ -308,3 +308,11 @@
     filter: blur(0);
   }
 }
+
+.waNote {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+  opacity: 0.7;
+}

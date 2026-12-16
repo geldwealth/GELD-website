@@ -1,16 +1,39 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 
 import { getContactIntent, resolveContactIntent } from "@/app/lib/contactContext";
+import {
+  GENERIC_WHATSAPP_TEXT,
+  markWhatsAppOpened,
+  readPendingWhatsApp,
+  whatsappUrl,
+} from "@/app/lib/whatsapp";
 
 import styles from "../page.module.css";
 
+// The contact forms send their details on WhatsApp: this page opens WhatsApp
+// with the visitor's message typed in (once), and keeps a button in case it
+// does not open or they come back to it.
 export default function ThankYouClient() {
   const searchParams = useSearchParams();
   const intent = resolveContactIntent(searchParams.get("intent"));
   const context = getContactIntent(intent);
+  const [waUrl, setWaUrl] = useState(() => whatsappUrl(GENERIC_WHATSAPP_TEXT));
+
+  useEffect(() => {
+    const pending = readPendingWhatsApp();
+    if (!pending.url) return;
+    setWaUrl(pending.url);
+    if (pending.opened) return;
+    const timer = window.setTimeout(() => {
+      markWhatsAppOpened();
+      window.location.assign(pending.url as string);
+    }, 1200);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   return (
     <div className={styles.container}>
@@ -25,25 +48,28 @@ export default function ThankYouClient() {
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
-                  strokeWidth="2.5"
+                  strokeWidth="2"
                   strokeLinecap="round"
                   strokeLinejoin="round"
+                  aria-hidden="true"
                 >
-                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
-                  <polyline points="22 4 12 14.01 9 11.01" />
+                  <path d="M21 11.5a8.4 8.4 0 0 1-12.6 7.3L3 20.5l1.8-5.2A8.4 8.4 0 1 1 21 11.5z" />
+                  <path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01" />
                 </svg>
               </div>
               <div className={styles.badge}>
                 <span className={styles.badgeText}>{context.formBadge}</span>
               </div>
-              <h2 className={styles.title}>{context.thankYouTitle}</h2>
-              <p className={styles.successSubtitle}>{context.thankYouMessage}</p>
+              <h2 className={styles.title}>One last step on WhatsApp</h2>
+              <p className={styles.successSubtitle}>
+                WhatsApp is opening with your details typed in. Tap send and our team will get back to you shortly.
+              </p>
               <div className={styles.thankYouActions}>
-                <Link href="/" className={styles.returnBtn}>
+                <a href={waUrl} className={styles.returnBtn}>
+                  Open WhatsApp
+                </a>
+                <Link href="/" className={styles.secondaryReturnBtn}>
                   Return to Home
-                </Link>
-                <Link href="/products" className={styles.secondaryReturnBtn}>
-                  Explore Products
                 </Link>
               </div>
             </div>
