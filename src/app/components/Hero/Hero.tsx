@@ -6,10 +6,10 @@ import Image from "next/image";
 import styles from "./Hero.module.css";
 
 const MANAGERS = [
+  { name: "Vikas Khemani", src: "/Vikas Khemani.jpeg" },
   { name: "Raamdeo Agrawal", src: "/ramdeoagrawal1.jpg" },
   { name: "Sunil Singhania", src: "/Sunil Singhania.jpg" },
   { name: "Pankaj Murarka", src: "/Pankaj Murarka.jpg" },
-  { name: "Vikas Khemani", src: "/Vikas Khemani.jpeg" },
   { name: "Shailesh Saraf", src: "/ShaileshSaraf.jpg" },
 ];
 
@@ -54,7 +54,7 @@ export default function Hero() {
             ))}
           </div>
           <p className={styles.facesNames}>
-            Raamdeo Agrawal, Sunil Singhania, Pankaj Murarka, Vikas Khemani, Shailesh Saraf and more
+            Vikas Khemani, Raamdeo Agrawal, Sunil Singhania, Pankaj Murarka, Shailesh Saraf and more
           </p>
           <div className={styles.facesFooter}>
             <span className={styles.badge}>No extra cost to you</span>

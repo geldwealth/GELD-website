@@ -21,6 +21,7 @@ const SocialMedia = dynamic(() => import("../SocialMedia/SocialMedia"), {
 });
 const Contact = dynamic(() => import("../Contact/Contact"), { ssr: false });
 const HowItWorks = dynamic(() => import("../HomeSections/HowItWorks"), { ssr: false });
+const GapWeFill = dynamic(() => import("../HomeSections/GapWeFill"), { ssr: false });
 const InTheRoom = dynamic(() => import("../HomeSections/InTheRoom"), { ssr: false });
 const HomeFAQ = dynamic(() => import("../HomeSections/HomeFAQ"), { ssr: false });
 
@@ -38,6 +39,7 @@ export default function HomeClient({
   const socialMediaRef = useRef<HTMLElement>(null);
   const contactRef = useRef<HTMLElement>(null);
   const howRef = useRef<HTMLElement>(null);
+  const optionsRef = useRef<HTMLElement>(null);
   const roomRef = useRef<HTMLElement>(null);
   const faqRef = useRef<HTMLElement>(null);
 
@@ -80,7 +82,11 @@ export default function HomeClient({
       </div>
 
       <div id="about" className={`${styles.fullSection} deferredSection`}>
-        <About ref={aboutRef} onScrollDown={() => scrollTo(howRef)} />
+        <About ref={aboutRef} onScrollDown={() => scrollTo(optionsRef)} />
+      </div>
+
+      <div id="options" className={`${styles.fullSection} deferredSection`}>
+        <GapWeFill ref={optionsRef} onScrollDown={() => scrollTo(howRef)} />
       </div>
 
       <div id="how-it-works" className={`${styles.fullSection} deferredSection`}>

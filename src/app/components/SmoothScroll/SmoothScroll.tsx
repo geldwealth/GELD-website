@@ -9,7 +9,7 @@ export default function SmoothScroll() {
   const activeIndex = useRef(0);
   const rafId = useRef<number | null>(null);
 
-  const sections = ["hero", "about", "how-it-works", "products", "stats", "events", "webinar", "socialmedia", "faq", "contact", "footer"];
+  const sections = ["hero", "about", "options", "how-it-works", "products", "stats", "events", "webinar", "socialmedia", "faq", "contact", "footer"];
 
   // Custom animation function for homepage snapping
   const snapScrollTo = (container: HTMLElement, target: number, duration: number) => {

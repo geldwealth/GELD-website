@@ -37,9 +37,9 @@ export const eventReels: EventReel[] = [
 ];
 
 export const leaderPhotos: LeaderPhoto[] = [
+  { name: "Vikas Khemani", role: "Founder, Carnelian", src: "/events/anil-jha-vikas-khemani.jpg" },
   { name: "Raamdeo Agrawal", role: "Co-founder, Motilal Oswal", src: "/events/anil-jha-raamdeo-agrawal.jpg" },
   { name: "Nilesh Shah", role: "MD, Kotak AMC", src: "/events/anil-jha-nilesh-shah.jpg" },
   { name: "Prashant Jain", role: "Ex HDFC AMC", src: "/events/anil-jha-prashant-jain.jpg" },
-  { name: "Vikas Khemani", role: "Founder, Carnelian", src: "/events/anil-jha-vikas-khemani.jpg" },
   { name: "Vijay Kedia & Anil Singhvi", role: "Investor · Zee Business", src: "/events/anil-jha-vijay-kedia-anil-singhvi.jpg" },
 ];

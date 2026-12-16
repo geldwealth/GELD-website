@@ -118,7 +118,7 @@ export default function Header() {
     if (webinar) observer.observe(webinar);
     if (socialMedia) observer.observe(socialMedia);
     if (contact) observer.observe(contact);
-    ["how-it-works", "events", "faq"].forEach((id) => {
+    ["options", "how-it-works", "events", "faq"].forEach((id) => {
       const el = document.getElementById(id);
       if (el) observer.observe(el);
     });

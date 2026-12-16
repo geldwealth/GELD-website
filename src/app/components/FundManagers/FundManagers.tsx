@@ -41,6 +41,15 @@ export default function FundManagers({ ref, onScrollDown, isSubpage }: FundManag
 
   const managers = [
     {
+      name: "Vikas Khemani",
+      role: "Founder",
+      company: "Carnelian Advisors",
+      specialty: "Thematic Equity",
+      bio: "Former CEO of Edelweiss Securities, managing thematic alpha.",
+      avatar: "/Vikas Khemani.jpeg",
+      linkedin: "https://www.linkedin.com/in/vikaskhemani/"
+    },
+    {
       name: "Raamdeo Agrawal",
       role: "Chairman & Co-Founder",
       company: "Motilal Oswal (MOSL)",
@@ -48,24 +57,6 @@ export default function FundManagers({ ref, onScrollDown, isSubpage }: FundManag
       bio: "Co-founder of MOSL and pioneer of the QGLP investing framework.",
       avatar: "/ramdeoagrawal1.jpg",
       linkedin: "https://www.linkedin.com/in/raamdeo-agrawal-38600b12/"
-    },
-    {
-      name: "Chandan Taparia",
-      role: "Head, Derivatives & Technicals",
-      company: "Motilal Oswal (MOSL)",
-      specialty: "Derivatives Desk",
-      bio: "Renowned derivatives strategist and momentum research lead.",
-      avatar: "/chandantaparia.jpg",
-      linkedin: "https://www.linkedin.com/in/chandan-taparia-b7001438/"
-    },
-    {
-      name: "Sailesh Saraf",
-      role: "Founder & Director",
-      company: "Dynamic Equities",
-      specialty: "Multi-Asset PMS",
-      bio: "Creator of algorithmic allocation and capital indexing models.",
-      avatar: "/ShaileshSaraf.jpg",
-      linkedin: "https://www.linkedin.com/in/sailesh-saraf-57a66914"
     },
     {
       name: "Sunil Singhania",
@@ -76,6 +67,15 @@ export default function FundManagers({ ref, onScrollDown, isSubpage }: FundManag
       avatar: "/Sunil Singhania.jpg",
       linkedin: "https://www.linkedin.com/in/sunilsinghania/",
       objectPosition: "top"
+    },
+    {
+      name: "Sailesh Saraf",
+      role: "Founder & Director",
+      company: "Dynamic Equities",
+      specialty: "Multi-Asset PMS",
+      bio: "Creator of algorithmic allocation and capital indexing models.",
+      avatar: "/ShaileshSaraf.jpg",
+      linkedin: "https://www.linkedin.com/in/sailesh-saraf-57a66914"
     },
     {
       name: "Pankaj Murarka",
@@ -94,15 +94,6 @@ export default function FundManagers({ ref, onScrollDown, isSubpage }: FundManag
       bio: "Architect of advanced absolute return models and indexes.",
       avatar: "/Shailendra Kumar.jpg",
       linkedin: "https://www.linkedin.com/in/shailendra-kumar-9b16124"
-    },
-    {
-      name: "Vikas Khemani",
-      role: "Founder",
-      company: "Carnelian Advisors",
-      specialty: "Thematic Equity",
-      bio: "Former CEO of Edelweiss Securities, managing thematic alpha.",
-      avatar: "/Vikas Khemani.jpeg",
-      linkedin: "https://www.linkedin.com/in/vikaskhemani/"
     },
     {
       name: "Madhu Runawat",
@@ -129,9 +120,8 @@ export default function FundManagers({ ref, onScrollDown, isSubpage }: FundManag
           {/* Main Paragraph */}
           <p className={styles.aboutText}>
             <span className={styles.serifItalic}>Experience you can see.</span>{" "}
-            <span className={styles.fadeText}>Guided by legends like Raamdeo Agrawal, Chandan Taparia, Sailesh Saraf, Madhu Runawat, Pankaj Murarka,
-             Shailendra Kumar, Vikas Khemani and
-              Sunil Singhania,</span>{" "}
+            <span className={styles.fadeText}>Guided by legends like Vikas Khemani, Raamdeo Agrawal, Sunil Singhania,
+              Sailesh Saraf, Pankaj Murarka, Shailendra Kumar and Madhu Runawat,</span>{" "}
             <span className={styles.highlightText}>
               our fund management panel brings over 150 combined years of experience in Indian markets.
             </span>{" "}

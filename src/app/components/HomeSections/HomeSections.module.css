@@ -294,3 +294,44 @@
   .reelPlay svg { width: 14px; height: 14px; }
   .reelText { padding: 12px; gap: 4px; }
 }
+
+/* The gap we fill */
+.options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.option {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 26px 24px 24px;
+  border-radius: 20px;
+  background: rgba(246, 241, 228, 0.04);
+  border: 1px solid rgba(201, 168, 76, 0.28);
+}
+.option::before {
+  content: "";
+  position: absolute;
+  left: 24px;
+  top: 0;
+  width: 56px;
+  height: 4px;
+  background: #C9A84C;
+  border-radius: 0 0 3px 3px;
+}
+.optionTag {
+  font-family: var(--font-display), var(--font-sans-fallback);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #C9A84C;
+}
+.optionTitle {
+  margin: 0;
+  font-family: var(--font-display), var(--font-sans-fallback);
+  font-weight: 800;
+  font-size: 24px;
+  line-height: 1.1;
+  color: #F6F1E4;
+}
+.optionText { margin: 0; font-size: 15px; line-height: 1.6; color: #D6CEBD; }
+@media (max-width: 960px) { .options { grid-template-columns: 1fr; } }
