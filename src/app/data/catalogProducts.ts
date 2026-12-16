@@ -26,6 +26,18 @@ export const catalogProducts: CatalogProduct[] = [
     ],
   },
   {
+    name: "Algo Trading",
+    iconType: "coin",
+    badge: "Trading capital",
+    value: "₹90,000",
+    featured: true,
+    bullets: [
+      "Research-backed algo from a top fund house of India",
+      "Trades on your existing mutual fund and stock portfolio",
+      "Start with ₹90,000 capital",
+    ],
+  },
+  {
     name: MINI_STOCK_PORTFOLIOS_NAME,
     slug: "mini-stock-portfolio",
     iconType: "crown",
@@ -70,17 +82,7 @@ export const catalogProducts: CatalogProduct[] = [
     bullets: [
       "Bonds and fixed income options chosen for credit quality, not just yield.",
       "Perfect for your debt portfolio and ideal for those who want steady monthly income.",
-      "We explain the rating, the lock-in and the risks before you invest.",
-    ],
-  },
-  {
-    name: "Algo Trading Software",
-    iconType: "coin",
-    bullets: [
-      "Research backed algo of top fund house of India",
-      "Trades on your existing Mutual funds/ stock portfolio",
-      "Aims to put your existing holdings to work, with the risks explained upfront",
-      "Runs on your existing portfolio, with no fresh capital needed",
+      "Do better than a bank FD, with secured options from India's top business groups.",
     ],
   },
   {

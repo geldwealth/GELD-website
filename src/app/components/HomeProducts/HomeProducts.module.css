@@ -141,7 +141,7 @@
 
 .ladderNodes {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   gap: 12px;
   position: relative;
   z-index: 1;
@@ -472,6 +472,11 @@
     grid-template-columns: repeat(2, 1fr);
   }
 
+  /* Five tiers in two columns: the last one spans the row. */
+  .ladderNode:last-child:nth-child(odd) {
+    grid-column: span 2;
+  }
+
   .spotlight {
     grid-template-columns: 1fr;
   }
@@ -502,6 +507,10 @@
 
   .ladderNodes {
     grid-template-columns: 1fr;
+  }
+
+  .ladderNode:last-child:nth-child(odd) {
+    grid-column: auto;
   }
 
   .moreRow {

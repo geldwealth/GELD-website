@@ -244,7 +244,7 @@ export function resolveContactIntent(urlIntent?: string | null): string {
 
 export const CATALOG_CONTACT_INTENT: Record<string, string> = {
   "Fixed Income Offerings": "fixed-income",
-  "Algo Trading Software": "algo-trading",
+  "Algo Trading": "algo-trading",
   "Life & Health Insurance": "insurance",
   "Personal & Professional Loans": "loans",
   "Shariah-Compliant Investment Options": "shariah",

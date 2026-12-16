@@ -20,6 +20,10 @@ const productMeta: Record<
     tagline: "Disciplined SIP wealth building for every earner",
     tierLabel: "Entry",
   },
+  "Algo Trading": {
+    tagline: "Let a research-backed algo trade for you",
+    tierLabel: "Active",
+  },
   [MINI_STOCK_PORTFOLIOS_NAME]: {
     tagline: "Expert stock portfolios from India's finest managers",
     tierLabel: "Growth",
@@ -91,7 +95,7 @@ export default function HomeProducts({ ref, onScrollDown }: HomeProductsProps) {
               Climb the <span className={styles.goldText}>capital ladder</span>
             </h2>
             <p className={styles.subheading}>
-              Four curated paths, from your first SIP to alternative investments.
+              Five curated paths, from your first SIP to alternative investments.
               Pick your tier, explore the fit, then dive deeper on our products page.
             </p>
           </div>
