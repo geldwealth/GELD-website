@@ -82,7 +82,7 @@ export async function getLandingData(): Promise<LandingData> {
         img: s.img && SANITY_IMG.test(s.img) ? s.img : undefined,
         stats: (s.stats || []).filter((x) => x && x.value && x.label).slice(0, 3),
       })),
-      isPast: isPastSession(d.eventDateTime),
+      isPast: false,
     };
   } catch {
     return { isPast: true };
