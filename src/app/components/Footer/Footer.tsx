@@ -1,5 +1,4 @@
 import React from "react";
-import Image from "next/image";
 import Link from "next/link";
 import styles from "./Footer.module.css";
 
@@ -8,11 +7,6 @@ interface FooterProps {
   centerScroll?: boolean;
 }
 
-const advisorAvatars = [
-  { name: "Raamdeo Agrawal", photo: "/ramdeoagrawal1.jpg" },
-  { name: "Sunil Singhania", photo: "/Sunil Singhania.jpg" },
-  { name: "Pankaj Murarka", photo: "/Pankaj Murarka.jpg" },
-];
 
 export default function Footer({ onScrollClick, centerScroll = false }: FooterProps) {
   return (
@@ -33,24 +27,13 @@ export default function Footer({ onScrollClick, centerScroll = false }: FooterPr
         </span>
       </div>
 
-      {/* Advisors Bubble Stack */}
-      <Link href="/fund-managers" className={styles.advisorBadge}>
-        <span className={styles.advisorText}>Meet with 10+ financial advisors</span>
-        <div className={styles.avatarsGroup}>
-          {advisorAvatars.map((advisor) => (
-            <div key={advisor.name} className={styles.avatar}>
-              <Image
-                src={advisor.photo}
-                alt={advisor.name}
-                className={styles.avatarImage}
-                width={40}
-                height={40}
-                loading="lazy"
-              />
-            </div>
-          ))}
-        </div>
-        <span className={styles.advisorLabel}>Finance experts</span>
+      {/* Weekly webinar pill, styled like the poster's top badge */}
+      <Link href="/webinar" className={styles.livePill}>
+        <span className={styles.livePillDark}>
+          <span className={styles.liveDot} aria-hidden="true" />
+          Live webinar every Saturday, 11 AM
+        </span>
+        <span className={styles.livePillGold}>Free</span>
       </Link>
     </footer>
   );

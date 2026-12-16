@@ -18,14 +18,14 @@
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 1.5px;
-  color: rgba(255, 255, 255, 0.45);
+  color: rgba(21, 19, 15, 0.55);
   text-transform: uppercase;
   cursor: pointer;
   transition: color 0.2s ease;
 }
 
 .scroll:hover {
-  color: rgba(255, 255, 255, 0.9);
+  color: #15130F;
 }
 
 .scrollArrow {
@@ -82,7 +82,7 @@
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  border: 2px solid #02040b;
+  border: 2px solid #15130F;
   margin-left: -12px;
   background-color: #1e293b;
   overflow: hidden;
@@ -120,7 +120,7 @@
   position: relative;
 }
 
-.footerCentered .advisorBadge {
+.footerCentered .livePill {
   position: absolute;
   right: 0;
   top: 50%;
@@ -161,7 +161,7 @@
     justify-content: center;
   }
 
-  .footerCentered .advisorBadge {
+  .footerCentered .livePill {
     position: static;
     transform: none;
   }
@@ -170,4 +170,46 @@
     padding: 5px 6px 5px 16px;
     gap: 12px;
   }
+}
+
+/* Poster-style live webinar pill */
+.livePill {
+  display: inline-flex;
+  align-items: stretch;
+  height: 44px;
+  border-radius: 999px;
+  overflow: hidden;
+  text-decoration: none;
+  box-shadow: 0 10px 24px rgba(21, 19, 15, 0.18);
+  transition: transform 0.25s ease;
+}
+.livePill:hover { transform: translateY(calc(-50% - 2px)); }
+.livePillDark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 18px;
+  background: #15130F;
+  color: #F6F1E4;
+  font-family: var(--font-display), var(--font-sans-fallback);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+.liveDot { width: 10px; height: 10px; border-radius: 50%; background: #FF4D42; box-shadow: 0 0 0 4px rgba(255, 77, 66, 0.2); }
+.livePillGold {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 18px;
+  background: #C9A84C;
+  color: #15130F;
+  font-family: var(--font-display), var(--font-sans-fallback);
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+@media (max-width: 768px) {
+  .livePill { display: none; }
 }

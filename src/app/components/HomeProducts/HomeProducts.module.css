@@ -78,12 +78,12 @@
 }
 
 .badgeText {
-  font-family: monospace;
+  font-family: var(--font-display), var(--font-sans-fallback);
   font-size: 11px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 3px;
-  color: #FEFE7B;
+  color: #D8BB63;
 }
 
 .heading {
@@ -96,7 +96,7 @@
 }
 
 .goldText {
-  background: linear-gradient(135deg, #FEFE7B 0%, #CE953A 100%);
+  background: linear-gradient(135deg, #D8BB63 0%, #C9A84C 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -113,22 +113,22 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: #FEFE7B;
+  color: #D8BB63;
   font-size: 13px;
   font-weight: 600;
   text-decoration: none;
   padding: 12px 18px;
-  border: 1px solid rgba(254, 254, 123, 0.2);
+  border: 1px solid rgba(216, 187, 99, 0.2);
   border-radius: 9999px;
-  background: rgba(254, 254, 123, 0.04);
+  background: rgba(216, 187, 99, 0.04);
   transition: all 0.3s ease;
   white-space: nowrap;
   flex-shrink: 0;
 }
 
 .catalogLink:hover {
-  background: rgba(254, 254, 123, 0.1);
-  border-color: rgba(254, 254, 123, 0.35);
+  background: rgba(216, 187, 99, 0.1);
+  border-color: rgba(216, 187, 99, 0.35);
   transform: translateX(2px);
 }
 
@@ -187,7 +187,7 @@
   inset: -1px;
   border-radius: 17px;
   padding: 1px;
-  background: linear-gradient(135deg, rgba(254, 254, 123, 0.4), rgba(206, 149, 58, 0.1));
+  background: linear-gradient(135deg, rgba(216, 187, 99, 0.4), rgba(206, 149, 58, 0.1));
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
@@ -201,7 +201,7 @@
 }
 
 .nodeTier {
-  font-family: monospace;
+  font-family: var(--font-display), var(--font-sans-fallback);
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -210,7 +210,7 @@
 }
 
 .ladderNodeActive .nodeTier {
-  color: #CE953A;
+  color: #C9A84C;
 }
 
 .nodeValue {
@@ -222,7 +222,7 @@
 }
 
 .ladderNodeActive .nodeValue {
-  color: #FEFE7B;
+  color: #D8BB63;
 }
 
 .nodeName {
@@ -235,13 +235,13 @@
   position: absolute;
   top: -8px;
   right: 10px;
-  font-family: monospace;
+  font-family: var(--font-display), var(--font-sans-fallback);
   font-size: 8px;
   font-weight: 700;
   letter-spacing: 1px;
   text-transform: uppercase;
   color: #0c0d12;
-  background: linear-gradient(135deg, #FEFE7B 0%, #CE953A 100%);
+  background: linear-gradient(135deg, #D8BB63 0%, #C9A84C 100%);
   padding: 3px 8px;
   border-radius: 4px;
 }
@@ -282,12 +282,12 @@
 }
 
 .spotlightBadge {
-  font-family: monospace;
+  font-family: var(--font-display), var(--font-sans-fallback);
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 2px;
   text-transform: uppercase;
-  color: #CE953A;
+  color: #C9A84C;
 }
 
 .spotlightValue {
@@ -326,7 +326,7 @@
 }
 
 .primaryBtn {
-  background: linear-gradient(135deg, #FEFE7B 0%, #CE953A 100%);
+  background: linear-gradient(135deg, #D8BB63 0%, #C9A84C 100%);
   color: #0c0d12;
   font-size: 13px;
   font-weight: 700;
@@ -366,7 +366,7 @@
 }
 
 .bulletsLabel {
-  font-family: monospace;
+  font-family: var(--font-display), var(--font-sans-fallback);
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 2.5px;
@@ -397,10 +397,10 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #FEFE7B 0%, #CE953A 100%);
+  background: linear-gradient(135deg, #D8BB63 0%, #C9A84C 100%);
   flex-shrink: 0;
   margin-top: 7px;
-  box-shadow: 0 0 10px rgba(254, 254, 123, 0.4);
+  box-shadow: 0 0 10px rgba(216, 187, 99, 0.4);
 }
 
 .moreRow {
@@ -414,7 +414,7 @@
 }
 
 .moreLabel {
-  font-family: monospace;
+  font-family: var(--font-display), var(--font-sans-fallback);
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -441,9 +441,9 @@
 }
 
 .moreLink:hover {
-  color: #FEFE7B;
-  border-color: rgba(254, 254, 123, 0.25);
-  background: rgba(254, 254, 123, 0.04);
+  color: #D8BB63;
+  border-color: rgba(216, 187, 99, 0.25);
+  background: rgba(216, 187, 99, 0.04);
 }
 
 .scrollWrapper {

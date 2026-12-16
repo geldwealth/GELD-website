@@ -37,7 +37,7 @@ export const HOME_FAQS = [
 export default function HomeFAQ({ ref, onScrollDown }: { ref?: React.RefObject<HTMLElement | null>; onScrollDown?: () => void }) {
   const { activeRef, isVisible } = useReveal(ref);
   return (
-    <section ref={activeRef} className={`${styles.section} ${styles.gold} ${isVisible ? styles.revealed : ""}`}>
+    <section ref={activeRef} className={`${styles.section} ${styles.ivory} ${isVisible ? styles.revealed : ""}`}>
       <div className={styles.inner}>
         <div className={styles.head}>
           <span className={styles.badge}>Questions</span>
@@ -66,7 +66,7 @@ export default function HomeFAQ({ ref, onScrollDown }: { ref?: React.RefObject<H
                 </a>
               ))}
             </div>
-            <Link href="/contact?intent=wealth-checkup" className={styles.btnPrimary} style={{ justifyContent: "center", background: "linear-gradient(135deg, #FEFE7B 0%, #CE953A 60%, #9C7924 100%)", color: "#0a0602" }}>
+            <Link href="/contact?intent=wealth-checkup" className={styles.btnPrimary} style={{ justifyContent: "center", background: "#C9A84C", color: "#15130F" }}>
               Book a Free Wealth Checkup
             </Link>
           </aside>

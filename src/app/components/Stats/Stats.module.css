@@ -201,7 +201,7 @@
   stroke-width: 4.5;
   stroke-linecap: round;
   pointer-events: none;
-  filter: drop-shadow(0 0 10px rgba(254, 254, 123, 0.55))
+  filter: drop-shadow(0 0 10px rgba(216, 187, 99, 0.55))
           drop-shadow(0 0 22px rgba(206, 149, 58, 0.35));
   transition: filter 0.3s ease;
 }
@@ -269,10 +269,10 @@
   font-weight: 800;
   letter-spacing: -4px;
   line-height: 1;
-  background: linear-gradient(180deg, #FEFE7B 0%, #CE953A 100%);
+  background: linear-gradient(180deg, #D8BB63 0%, #C9A84C 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  text-shadow: 0 0 45px rgba(254, 254, 123, 0.15);
+  text-shadow: 0 0 45px rgba(216, 187, 99, 0.15);
   margin: 0;
 }
 
@@ -377,7 +377,7 @@
 }
 
 .activeDot {
-  background-color: #CE953A;
+  background-color: #C9A84C;
   transform: scale(1.25);
   box-shadow: 0 0 10px rgba(206, 149, 58, 0.4);
 }
@@ -536,8 +536,8 @@
 .particle {
   position: absolute;
   border-radius: 50%;
-  background: linear-gradient(135deg, #FEFE7B, #CE953A);
-  box-shadow: 0 0 6px rgba(254, 254, 123, 0.45);
+  background: linear-gradient(135deg, #D8BB63, #C9A84C);
+  box-shadow: 0 0 6px rgba(216, 187, 99, 0.45);
   pointer-events: none;
   opacity: 0;
   animation-name: powderFlow;
@@ -567,53 +567,53 @@
   min-height: 100dvh;
   background: linear-gradient(
     135deg,
-    #FEFE7B 0%,
-    #CE953A 50%,
-    #9C7924 100%
+    #D8BB63 0%,
+    #C9A84C 50%,
+    #A9893A 100%
   );
   border-top: none;
   box-shadow: 0 -20px 40px rgba(0, 0, 0, 0.25);
 }
 
 .goldenBg .pill {
-  border-color: rgba(10, 6, 2, 0.12);
-  background: rgba(10, 6, 2, 0.06);
-  color: rgba(10, 6, 2, 0.8);
+  border-color: rgba(21, 19, 15, 0.12);
+  background: rgba(21, 19, 15, 0.06);
+  color: rgba(21, 19, 15, 0.8);
 }
 
 .goldenBg .dashedLine {
-  border-left-color: rgba(10, 6, 2, 0.2);
+  border-left-color: rgba(21, 19, 15, 0.2);
 }
 
 .goldenBg .value {
-  background: linear-gradient(180deg, #0a0602 0%, #3d2a0a 100%);
+  background: linear-gradient(180deg, #15130F 0%, #3d2a0a 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   text-shadow: none;
 }
 
 .goldenBg .label {
-  color: rgba(10, 6, 2, 0.75);
+  color: rgba(21, 19, 15, 0.75);
 }
 
 .goldenBg .dot {
-  background-color: rgba(10, 6, 2, 0.15);
+  background-color: rgba(21, 19, 15, 0.15);
 }
 
 .goldenBg .activeDot {
-  background-color: #0a0602;
+  background-color: #15130F;
 }
 
 .goldenBg .archSegment {
-  stroke: rgba(10, 6, 2, 0.18);
+  stroke: rgba(21, 19, 15, 0.18);
 }
 
 .goldenBg .archSegmentGroup:hover .archSegment {
-  stroke: rgba(10, 6, 2, 0.35);
+  stroke: rgba(21, 19, 15, 0.35);
 }
 
 .goldenBg .archHighlight {
-  stroke: #0a0602;
-  filter: drop-shadow(0 0 8px rgba(10, 6, 2, 0.3))
-          drop-shadow(0 0 16px rgba(10, 6, 2, 0.15));
+  stroke: #15130F;
+  filter: drop-shadow(0 0 8px rgba(21, 19, 15, 0.3))
+          drop-shadow(0 0 16px rgba(21, 19, 15, 0.15));
 }

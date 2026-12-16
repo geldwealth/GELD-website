@@ -24,7 +24,7 @@
   pointer-events: none;
   background:
     radial-gradient(ellipse 55% 40% at 18% 30%, rgba(206, 149, 58, 0.14) 0%, transparent 70%),
-    radial-gradient(ellipse 45% 35% at 82% 65%, rgba(254, 254, 123, 0.08) 0%, transparent 72%);
+    radial-gradient(ellipse 45% 35% at 82% 65%, rgba(216, 187, 99, 0.08) 0%, transparent 72%);
 }
 
 .gridLines {
@@ -77,12 +77,12 @@
   border-radius: 9999px;
   border: 1px solid rgba(255, 255, 255, 0.08);
   background: rgba(255, 255, 255, 0.04);
-  font-family: monospace;
+  font-family: var(--font-display), var(--font-sans-fallback);
   font-size: var(--subpage-badge-size);
   font-weight: 700;
   letter-spacing: var(--subpage-badge-tracking);
   text-transform: uppercase;
-  color: #fefe7b;
+  color: #D8BB63;
 }
 
 .liveDot {
@@ -116,7 +116,7 @@
 }
 
 .tagline span {
-  color: #ce953a;
+  color: #C9A84C;
 }
 
 .mainTitle {
@@ -130,13 +130,13 @@
 }
 
 .serifText {
-  font-family: Georgia, Cambria, "Times New Roman", Times, serif;
-  font-style: italic;
+  font-family: var(--font-display), var(--font-sans-fallback);
+  font-style: normal;
   font-weight: 500;
 }
 
 .goldText {
-  background: linear-gradient(135deg, #fefe7b 0%, #ce953a 100%);
+  background: linear-gradient(135deg, #D8BB63 0%, #C9A84C 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -175,7 +175,7 @@
   position: absolute;
   inset: 8% 6%;
   border-radius: 24px;
-  background: linear-gradient(135deg, rgba(254, 254, 123, 0.35), rgba(206, 149, 58, 0.2));
+  background: linear-gradient(135deg, rgba(216, 187, 99, 0.35), rgba(206, 149, 58, 0.2));
   filter: blur(36px);
   opacity: 0.7;
 }
@@ -224,7 +224,7 @@
 }
 
 .limitedRibbon strong {
-  color: #fefe7b;
+  color: #D8BB63;
   font-size: 13px;
 }
 
@@ -267,7 +267,7 @@
   margin: 0;
   font-size: 12px;
   font-weight: 600;
-  color: #ce953a;
+  color: #C9A84C;
   text-transform: uppercase;
   letter-spacing: 1px;
 }
@@ -307,9 +307,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #fefe7b;
-  background: rgba(254, 254, 123, 0.08);
-  border: 1px solid rgba(254, 254, 123, 0.16);
+  color: #D8BB63;
+  background: rgba(216, 187, 99, 0.08);
+  border: 1px solid rgba(216, 187, 99, 0.16);
 }
 
 .topicTitle {
@@ -353,7 +353,7 @@
   justify-content: center;
   gap: 10px;
   align-self: flex-start;
-  background: linear-gradient(135deg, #fefe7b 0%, #ce953a 100%);
+  background: linear-gradient(135deg, #D8BB63 0%, #C9A84C 100%);
   color: #0c0d12;
   border: none;
   font-size: 15px;
@@ -378,7 +378,7 @@
 }
 
 .supportLink {
-  color: #fefe7b;
+  color: #D8BB63;
   text-decoration: underline;
   text-underline-offset: 3px;
   transition: color 0.2s ease, opacity 0.2s ease;

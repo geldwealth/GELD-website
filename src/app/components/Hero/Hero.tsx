@@ -17,6 +17,10 @@ export default function Hero() {
   return (
     <main className={styles.hero}>
       <div className={styles.heroLeft}>
+        <span className={styles.kicker}>
+          <span className={styles.kickerBar} aria-hidden="true" />
+          GELD Wealth · Lower Parel, Mumbai
+        </span>
         <h1 className={styles.title}>
           Steady <span className={styles.serifText}> Advice.</span>
           <span className={styles.subtitleRow}>Every Market</span>

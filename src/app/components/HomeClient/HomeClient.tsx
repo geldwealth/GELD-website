@@ -72,9 +72,11 @@ export default function HomeClient({
     <div className={styles.container}>
       <Background />
 
-      <div id="hero" className={styles.wrapper}>
-        <Hero />
-        <Footer onScrollClick={() => scrollTo(aboutRef)} centerScroll />
+      <div id="hero" className={styles.heroBand}>
+        <div className={styles.wrapper}>
+          <Hero />
+          <Footer onScrollClick={() => scrollTo(aboutRef)} centerScroll />
+        </div>
       </div>
 
       <div id="about" className={`${styles.fullSection} deferredSection`}>

@@ -66,8 +66,8 @@
 }
 
 .headerDark .brandName {
-  color: #0a0602;
-  border-left-color: rgba(10, 6, 2, 0.35);
+  color: #15130F;
+  border-left-color: rgba(21, 19, 15, 0.35);
 }
 
 .logoLink:hover .logoG {
@@ -146,8 +146,8 @@
 }
 
 .contactBtn {
-  background: linear-gradient(135deg, #FEFE7B 0%, #CE953A 100%);
-  color: #02040b;
+  background: linear-gradient(135deg, #D8BB63 0%, #C9A84C 100%);
+  color: #15130F;
   border: none;
   font-size: clamp(12px, 0.85vw, 14px);
   font-weight: 600;
@@ -189,8 +189,8 @@
 }
 
 .activeNavLink {
-  color: #FEFE7B !important;
-  text-shadow: 0 0 10px rgba(254, 254, 123, 0.45);
+  color: #D8BB63 !important;
+  text-shadow: 0 0 10px rgba(216, 187, 99, 0.45);
 }
 
 .hamburgerBtn {
@@ -252,7 +252,7 @@
   }
 
   .headerDark .hamburgerLine {
-    background-color: #0a0602 !important;
+    background-color: #15130F !important;
   }
 
   .hamburgerActive span:nth-child(1) {
@@ -275,7 +275,7 @@
     left: 16px;
     right: 16px;
     background: rgba(3, 3, 3, 0.97);
-    border: 1px solid rgba(254, 254, 123, 0.15);
+    border: 1px solid rgba(216, 187, 99, 0.15);
     border-radius: 20px;
     padding: 24px;
     box-shadow: 
@@ -334,11 +334,11 @@
   }
 
   .mobileNavLink:hover {
-    color: #FEFE7B;
+    color: #D8BB63;
   }
 
   .mobileContactLink {
-    color: #FEFE7B !important;
+    color: #D8BB63 !important;
     font-weight: 600;
     border-bottom: none;
     display: inline-flex;
@@ -356,27 +356,27 @@
 
   .headerDark .mobileMenu {
     background: rgba(255, 255, 255, 0.95);
-    border-color: rgba(10, 6, 2, 0.15);
-    box-shadow: 0 20px 40px rgba(10, 6, 2, 0.1);
+    border-color: rgba(21, 19, 15, 0.15);
+    box-shadow: 0 20px 40px rgba(21, 19, 15, 0.1);
   }
 
   .headerDark .mobileNavLink {
-    color: rgba(10, 6, 2, 0.7) !important;
-    border-bottom-color: rgba(10, 6, 2, 0.05);
+    color: rgba(21, 19, 15, 0.7) !important;
+    border-bottom-color: rgba(21, 19, 15, 0.05);
   }
 
   .headerDark .mobileNavLink:hover {
-    color: #0a0602 !important;
+    color: #15130F !important;
   }
 
   .headerDark .mobileContactLink {
-    color: #0a0602 !important;
-    background: #CE953A !important;
+    color: #15130F !important;
+    background: #C9A84C !important;
     border-color: transparent !important;
   }
 
   .headerDark .mobileContactLink:hover {
-    background: #FEFE7B !important;
+    background: #D8BB63 !important;
   }
 }
 
@@ -442,7 +442,7 @@
 }
 
 .headerDark .logo span {
-  color: #0a0602 !important;
+  color: #15130F !important;
 }
 
 .headerDark .nav {
@@ -462,14 +462,14 @@
 }
 
 .headerDark .activeNavLink {
-  color: #FEFE7B !important;
-  text-shadow: 0 0 10px rgba(254, 254, 123, 0.45) !important;
+  color: #D8BB63 !important;
+  text-shadow: 0 0 10px rgba(216, 187, 99, 0.45) !important;
 }
 
 .headerDark .contactBtn {
-  background: #0a0602 !important;
-  color: #FEFE7B !important;
-  box-shadow: 0 4px 15px rgba(10, 6, 2, 0.15) !important;
+  background: #15130F !important;
+  color: #D8BB63 !important;
+  box-shadow: 0 4px 15px rgba(21, 19, 15, 0.15) !important;
 }
 
 .headerDark .contactBtn:hover {
@@ -505,7 +505,7 @@
   left: 50%;
   transform: translateX(-50%) translateY(10px);
   background: rgba(10, 10, 10, 0.96);
-  border: 1.5px solid rgba(254, 254, 123, 0.15);
+  border: 1.5px solid rgba(216, 187, 99, 0.15);
   border-radius: 12px;
   padding: 8px 0;
   min-width: 260px;
@@ -546,24 +546,24 @@
 }
 
 .navDropdownItem:hover {
-  background: rgba(254, 254, 123, 0.06);
-  color: #FEFE7B;
+  background: rgba(216, 187, 99, 0.06);
+  color: #D8BB63;
 }
 
 /* Light Theme / Dark Header overrides */
 .headerDark .navDropdown {
   background: rgba(255, 255, 255, 0.96);
-  border-color: rgba(10, 6, 2, 0.15);
-  box-shadow: 0 15px 35px rgba(10, 6, 2, 0.1);
+  border-color: rgba(21, 19, 15, 0.15);
+  box-shadow: 0 15px 35px rgba(21, 19, 15, 0.1);
 }
 
 .headerDark .navDropdownItem {
-  color: rgba(10, 6, 2, 0.65) !important;
+  color: rgba(21, 19, 15, 0.65) !important;
 }
 
 .headerDark .navDropdownItem:hover {
-  background: rgba(10, 6, 2, 0.05);
-  color: #0a0602 !important;
+  background: rgba(21, 19, 15, 0.05);
+  color: #15130F !important;
 }
 
 /* Mobile dropdown styles */
@@ -590,13 +590,13 @@
 }
 
 .mobileSublink:hover {
-  color: #FEFE7B;
+  color: #D8BB63;
 }
 
 .headerDark .mobileSublink {
-  color: rgba(10, 6, 2, 0.5) !important;
+  color: rgba(21, 19, 15, 0.5) !important;
 }
 
 .headerDark .mobileSublink:hover {
-  color: #0a0602 !important;
+  color: #15130F !important;
 }

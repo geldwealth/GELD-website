@@ -16,7 +16,7 @@ const STEPS = [
 export default function HowItWorks({ ref, onScrollDown }: { ref?: React.RefObject<HTMLElement | null>; onScrollDown?: () => void }) {
   const { activeRef, isVisible } = useReveal(ref);
   return (
-    <section ref={activeRef} className={`${styles.section} ${isVisible ? styles.revealed : ""}`}>
+    <section ref={activeRef} className={`${styles.section} ${styles.ivory} ${isVisible ? styles.revealed : ""}`}>
       <div className={styles.inner}>
         <div className={styles.head}>
           <span className={styles.badge}>How it works</span>
@@ -43,7 +43,7 @@ export default function HowItWorks({ ref, onScrollDown }: { ref?: React.RefObjec
       </div>
       {onScrollDown && (
         <div className={`${styles.scrollWrapper} scrollWrapperCentered`}>
-          <ScrollButton onClick={onScrollDown} />
+          <ScrollButton onClick={onScrollDown} darkText={true} />
         </div>
       )}
     </section>

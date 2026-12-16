@@ -30,12 +30,12 @@
 }
 
 .eyebrow {
-  font-family: monospace;
+  font-family: var(--font-display), var(--font-sans-fallback);
   font-size: var(--subpage-badge-size);
   font-weight: 700;
   letter-spacing: var(--subpage-badge-tracking);
   text-transform: uppercase;
-  color: rgba(254, 254, 123, 0.7);
+  color: rgba(216, 187, 99, 0.7);
 }
 
 .title {

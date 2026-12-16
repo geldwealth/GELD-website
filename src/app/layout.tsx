@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { League_Spartan, Poppins } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import AppChrome from "./components/AppChrome/AppChrome";
@@ -7,9 +7,20 @@ import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "./lib/site";
 
 const GTM_ID = "GTM-KJQ84X74";
 
-const inter = Inter({
+// Same type system as the GELD webinar posters:
+// League Spartan for headings and labels, Poppins for body text.
+const poppins = Poppins({
   variable: "--font-sans",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+  preload: true,
+});
+
+const leagueSpartan = League_Spartan({
+  variable: "--font-display",
+  subsets: ["latin"],
+  weight: ["500", "600", "700", "800", "900"],
   display: "swap",
   preload: true,
 });
@@ -91,7 +102,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={inter.variable}>
+    <html lang="en" className={`${poppins.variable} ${leagueSpartan.variable}`}>
       <head>
         {/* Google Tag Manager */}
         <Script id="google-tag-manager" strategy="beforeInteractive">

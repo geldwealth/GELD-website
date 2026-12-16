@@ -21,11 +21,11 @@
 }
 
 .darkText {
-  color: rgba(10, 6, 2, 0.5);
+  color: rgba(21, 19, 15, 0.5);
 }
 
 .darkText:hover {
-  color: rgba(10, 6, 2, 0.9);
+  color: rgba(21, 19, 15, 0.9);
 }
 
 .scrollArrow {

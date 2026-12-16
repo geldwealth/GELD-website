@@ -23,7 +23,7 @@
 }
 
 .backLink:hover {
-  color: #fefe7b;
+  color: #D8BB63;
   gap: 6px;
 }
 
@@ -45,14 +45,14 @@
   align-items: center;
   padding: 5px 12px;
   border-radius: 999px;
-  background: rgba(254, 254, 123, 0.08);
-  border: 1px solid rgba(254, 254, 123, 0.16);
-  font-family: monospace;
+  background: rgba(216, 187, 99, 0.08);
+  border: 1px solid rgba(216, 187, 99, 0.16);
+  font-family: var(--font-display), var(--font-sans-fallback);
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 1.5px;
   text-transform: uppercase;
-  color: #fefe7b;
+  color: #D8BB63;
 }
 
 .metaDot {
@@ -103,7 +103,7 @@
   height: 3px;
   margin-bottom: 36px;
   border-radius: 999px;
-  background: linear-gradient(90deg, #fefe7b 0%, #ce953a 100%);
+  background: linear-gradient(90deg, #D8BB63 0%, #C9A84C 100%);
 }
 
 .content {
@@ -161,20 +161,20 @@
 }
 
 .contentLink {
-  color: #fefe7b;
+  color: #D8BB63;
   text-decoration: underline;
   text-underline-offset: 3px;
   transition: color 0.2s ease;
 }
 
 .contentLink:hover {
-  color: #ce953a;
+  color: #C9A84C;
 }
 
 .contentBlockquote {
   margin: 28px 0;
   padding: 20px 24px;
-  border-left: 3px solid #ce953a;
+  border-left: 3px solid #C9A84C;
   border-radius: 0 12px 12px 0;
   background: rgba(206, 149, 58, 0.08);
   font-size: 18px;
@@ -195,7 +195,7 @@
 }
 
 .contentListItem::marker {
-  color: #ce953a;
+  color: #C9A84C;
 }
 
 .contentFigure {
@@ -244,8 +244,8 @@
 }
 
 .faqItem[open] {
-  border-color: rgba(254, 254, 123, 0.18);
-  background: rgba(254, 254, 123, 0.03);
+  border-color: rgba(216, 187, 99, 0.18);
+  background: rgba(216, 187, 99, 0.03);
 }
 
 .faqQuestion {
@@ -273,7 +273,7 @@
   font-size: 18px;
   font-weight: 400;
   line-height: 1;
-  color: #fefe7b;
+  color: #D8BB63;
   transition: transform 0.2s ease;
 }
 
@@ -309,11 +309,11 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, rgba(254, 254, 123, 0.15) 0%, rgba(206, 149, 58, 0.2) 100%);
-  border: 1px solid rgba(254, 254, 123, 0.2);
+  background: linear-gradient(135deg, rgba(216, 187, 99, 0.15) 0%, rgba(206, 149, 58, 0.2) 100%);
+  border: 1px solid rgba(216, 187, 99, 0.2);
   font-size: 16px;
   font-weight: 700;
-  color: #fefe7b;
+  color: #D8BB63;
 }
 
 .authorInfo {
@@ -434,7 +434,7 @@
   position: relative;
   overflow: hidden;
   border-radius: 12px;
-  border: 1px solid rgba(254, 254, 123, 0.12);
+  border: 1px solid rgba(216, 187, 99, 0.12);
   background: rgba(255, 255, 255, 0.03);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
 }
@@ -446,7 +446,7 @@
   left: 0;
   right: 0;
   height: 2px;
-  background: linear-gradient(90deg, #fefe7b 0%, #ce953a 100%);
+  background: linear-gradient(90deg, #D8BB63 0%, #C9A84C 100%);
 }
 
 .tocTable {
@@ -459,14 +459,14 @@
 .tocHeadCell {
   padding: 10px 12px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(254, 254, 123, 0.05);
-  font-family: monospace;
+  background: rgba(216, 187, 99, 0.05);
+  font-family: var(--font-display), var(--font-sans-fallback);
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 1.2px;
   text-transform: uppercase;
   text-align: left;
-  color: #fefe7b;
+  color: #D8BB63;
 }
 
 .tocCell {
@@ -481,7 +481,7 @@
 }
 
 .tocTable tbody tr:hover td {
-  background: rgba(254, 254, 123, 0.03);
+  background: rgba(216, 187, 99, 0.03);
   color: rgba(255, 255, 255, 0.88);
 }
 
@@ -493,7 +493,7 @@
 }
 
 .tocLink:hover {
-  color: #fefe7b;
+  color: #D8BB63;
   text-decoration: underline;
   text-underline-offset: 3px;
 }

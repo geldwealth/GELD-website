@@ -80,12 +80,12 @@
 }
 
 .aboutBadgeText {
-  font-family: monospace;
+  font-family: var(--font-display), var(--font-sans-fallback);
   font-size: var(--subpage-badge-size);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: var(--subpage-badge-tracking);
-  color: #FEFE7B;
+  color: #D8BB63;
 }
 
 .aboutText {
@@ -94,7 +94,7 @@
   font-weight: 400;
   color: rgba(255, 255, 255, 0.35);
   letter-spacing: -0.8px;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: var(--font-sans), var(--font-sans-fallback);
 }
 
 .fadeText {
@@ -103,9 +103,9 @@
 }
 
 .serifItalic {
-  font-family: Georgia, Cambria, "Times New Roman", Times, serif;
-  font-style: italic;
-  font-weight: 400;
+  font-family: var(--font-display), var(--font-sans-fallback);
+  font-style: normal;
+  font-weight: 800;
   color: rgba(255, 255, 255, 0.25);
   transition: color 1.2s ease;
 }
@@ -123,7 +123,7 @@
 }
 
 .revealed .highlightText {
-  color: #FEFE7B;
+  color: #D8BB63;
 }
 
 /* Graphical Performance Dashboard styling */
@@ -180,7 +180,7 @@
 }
 
 .goldText {
-  background: linear-gradient(135deg, #FEFE7B 0%, #CE953A 100%);
+  background: linear-gradient(135deg, #D8BB63 0%, #C9A84C 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -206,12 +206,12 @@
 
 .tabBtn:hover {
   background: rgba(212, 175, 55, 0.05);
-  color: #FEFE7B;
+  color: #D8BB63;
   border-color: rgba(212, 175, 55, 0.3);
 }
 
 .tabBtnActive {
-  background: linear-gradient(135deg, #FEFE7B 0%, #CE953A 100%);
+  background: linear-gradient(135deg, #D8BB63 0%, #C9A84C 100%);
   border-color: transparent;
   color: #0c0d12;
   box-shadow: 0 4px 15px rgba(206, 149, 58, 0.3);
@@ -259,7 +259,7 @@
 }
 
 .strategyBar {
-  background: linear-gradient(90deg, #CE953A 0%, #FEFE7B 100%);
+  background: linear-gradient(90deg, #C9A84C 0%, #D8BB63 100%);
   box-shadow: 0 4px 15px rgba(206, 149, 58, 0.2);
 }
 
@@ -332,7 +332,7 @@
 .metricVal {
   font-size: 24px;
   font-weight: 700;
-  color: #FEFE7B;
+  color: #D8BB63;
   letter-spacing: -0.5px;
 }
 
@@ -394,7 +394,7 @@
 }
 
 .tableHighlight {
-  color: #FEFE7B !important;
+  color: #D8BB63 !important;
   font-weight: 700;
 }
 
@@ -429,7 +429,7 @@
 .sebiBlock h4 {
   font-size: 12.5px;
   font-weight: 700;
-  color: #FEFE7B;
+  color: #D8BB63;
   text-transform: uppercase;
   letter-spacing: 1.5px;
   margin-bottom: 4px;

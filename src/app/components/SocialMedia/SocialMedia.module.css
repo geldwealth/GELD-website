@@ -89,12 +89,12 @@
 }
 
 .badgeText {
-  font-family: monospace;
+  font-family: var(--font-display), var(--font-sans-fallback);
   font-size: var(--subpage-badge-size);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: var(--subpage-badge-tracking);
-  color: #FEFE7B;
+  color: #D8BB63;
 }
 
 .title {
@@ -114,7 +114,7 @@
 }
 
 .goldText {
-  background: linear-gradient(135deg, #FEFE7B 0%, #CE953A 100%);
+  background: linear-gradient(135deg, #D8BB63 0%, #C9A84C 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -137,7 +137,7 @@
 }
 
 .stage:focus-visible {
-  outline: 2px solid rgba(254, 254, 123, 0.6);
+  outline: 2px solid rgba(216, 187, 99, 0.6);
   outline-offset: 8px;
   border-radius: 28px;
 }
@@ -218,7 +218,7 @@
   font-size: 56px;
   font-weight: 700;
   letter-spacing: -2px;
-  background: linear-gradient(135deg, #FEFE7B 0%, #CE953A 100%);
+  background: linear-gradient(135deg, #D8BB63 0%, #C9A84C 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -237,12 +237,13 @@
 }
 
 .quoteMark {
+  font-weight: 800;
   position: absolute;
   top: 18px;
   left: 36px;
   font-size: 90px;
   line-height: 1;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-display), var(--font-sans-fallback);
   color: rgba(206, 149, 58, 0.22);
   pointer-events: none;
 }
@@ -274,7 +275,7 @@
 .role {
   font-size: 13px;
   font-weight: 500;
-  color: #CE953A;
+  color: #C9A84C;
   margin: 0;
 }
 
@@ -302,13 +303,13 @@
 
 .arrow:hover {
   background: #000000;
-  border-color: #FEFE7B;
-  color: #FEFE7B;
+  border-color: #D8BB63;
+  color: #D8BB63;
   transform: translateY(-50%) scale(1.08);
 }
 
 .arrow:focus-visible {
-  outline: 2px solid rgba(254, 254, 123, 0.7);
+  outline: 2px solid rgba(216, 187, 99, 0.7);
   outline-offset: 3px;
 }
 
@@ -337,11 +338,11 @@
 
 .dotActive {
   width: 28px;
-  background: linear-gradient(135deg, #FEFE7B 0%, #CE953A 100%);
+  background: linear-gradient(135deg, #D8BB63 0%, #C9A84C 100%);
 }
 
 .dotActive:hover {
-  background: linear-gradient(135deg, #FEFE7B 0%, #CE953A 100%);
+  background: linear-gradient(135deg, #D8BB63 0%, #C9A84C 100%);
 }
 
 /* ---------- Scroll button ---------- */
@@ -415,44 +416,44 @@
 .goldenBg {
   background: linear-gradient(
     135deg,
-    #FEFE7B 0%,
-    #CE953A 50%,
-    #9C7924 100%
+    #D8BB63 0%,
+    #C9A84C 50%,
+    #A9893A 100%
   ) !important;
 }
 
 .goldenBg .label {
-  color: rgba(10, 6, 2, 0.75) !important;
+  color: rgba(21, 19, 15, 0.75) !important;
 }
 
 .goldenBg .title {
-  color: #0a0602 !important;
+  color: #15130F !important;
 }
 
 .goldenBg .goldText {
-  color: #0a0602 !important;
+  color: #15130F !important;
   background: none !important;
   -webkit-text-fill-color: initial !important;
   font-weight: 700;
 }
 
 .goldenBg .arrow {
-  background: rgba(10, 6, 2, 0.04) !important;
-  border-color: rgba(10, 6, 2, 0.15) !important;
-  color: #0a0602 !important;
+  background: rgba(21, 19, 15, 0.04) !important;
+  border-color: rgba(21, 19, 15, 0.15) !important;
+  color: #15130F !important;
 }
 
 .goldenBg .arrow:hover {
-  background: rgba(10, 6, 2, 0.08) !important;
+  background: rgba(21, 19, 15, 0.08) !important;
   transform: translateY(-50%) scale(1.08) !important;
 }
 
 .goldenBg .dot {
-  background-color: rgba(10, 6, 2, 0.15) !important;
+  background-color: rgba(21, 19, 15, 0.15) !important;
 }
 
 .goldenBg .dotActive {
-  background-color: #0a0602 !important;
+  background-color: #15130F !important;
 }
 
 /* Social Embed Details */
@@ -502,13 +503,13 @@
 
 .platformBadge:hover {
   background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(254, 254, 123, 0.3);
+  border-color: rgba(216, 187, 99, 0.3);
 }
 
 .profileLink {
   font-size: 13px;
   font-weight: 600;
-  color: #FEFE7B;
+  color: #D8BB63;
   text-decoration: none;
   transition: color 0.2s ease;
 }
@@ -527,7 +528,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  background: rgba(10, 6, 2, 0.75);
+  background: rgba(21, 19, 15, 0.75);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   border: 1px solid rgba(255, 255, 255, 0.15);
@@ -546,7 +547,7 @@
 }
 
 .redirectIcon {
-  color: #FEFE7B;
+  color: #D8BB63;
   width: 14px;
   height: 14px;
 }

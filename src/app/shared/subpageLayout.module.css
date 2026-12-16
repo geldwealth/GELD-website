@@ -54,12 +54,12 @@
 }
 
 .heroBadgeText {
-  font-family: monospace;
+  font-family: var(--font-display), var(--font-sans-fallback);
   font-size: var(--subpage-badge-size);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: var(--subpage-badge-tracking);
-  color: #fefe7b;
+  color: #D8BB63;
 }
 
 .heroEditorial {

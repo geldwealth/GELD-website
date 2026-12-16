@@ -124,7 +124,7 @@ export default function Header() {
 
   const isLinkActive = (id: string) => activeSection === id;
 
-  const isHeaderDark = (pathname === "/" && (visibleSection === "about" || visibleSection === "socialmedia" || visibleSection === "faq")) || pathname === "/about";
+  const isHeaderDark = (pathname === "/" && ["hero", "about", "how-it-works", "stats", "socialmedia", "faq"].includes(visibleSection)) || pathname === "/about";
 
   return (
     <header className={`${styles.header} ${isHeaderDark ? styles.headerDark : ""} ${showHeader ? "" : styles.headerHidden} ${isMobileMenuOpen ? styles.headerMobileOpen : ""}`}>

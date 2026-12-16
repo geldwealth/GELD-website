@@ -9,7 +9,7 @@ export default function SmoothScroll() {
   const activeIndex = useRef(0);
   const rafId = useRef<number | null>(null);
 
-  const sections = ["hero", "about", "products", "stats", "webinar", "socialmedia", "contact", "footer"];
+  const sections = ["hero", "about", "how-it-works", "products", "stats", "events", "webinar", "socialmedia", "faq", "contact", "footer"];
 
   // Custom animation function for homepage snapping
   const snapScrollTo = (container: HTMLElement, target: number, duration: number) => {
@@ -82,49 +82,71 @@ export default function SmoothScroll() {
         return;
       }
 
-      e.preventDefault();
+      // Section tops, in page order. The footer target is the very bottom.
+      const maxScroll = container.scrollHeight - container.clientHeight;
+      const tops = sections.map((id) => {
+        if (id === "footer") return maxScroll;
+        const el = document.getElementById(id);
+        return el ? el.offsetTop : null;
+      });
 
-      // Dynamically calculate the active section based on current scrollTop
+      const y = container.scrollTop;
+      const viewH = container.clientHeight;
+
+      // The section we are in: the last one whose top is at or above the view.
       let currentIdx = 0;
-      let minDiff = Infinity;
-
       for (let i = 0; i < sections.length; i++) {
-        let offset = 0;
-        if (sections[i] === "footer") {
-          offset = container.scrollHeight - container.clientHeight;
-        } else {
-          const el = document.getElementById(sections[i]);
-          if (el) offset = el.offsetTop;
+        const t = tops[i];
+        if (t !== null && t <= y + 2) currentIdx = i;
+      }
+      const nextTopOf = (i: number) => {
+        for (let j = i + 1; j < sections.length; j++) {
+          if (tops[j] !== null) return tops[j] as number;
         }
+        return container.scrollHeight;
+      };
+      const currentTop = tops[currentIdx] ?? 0;
+      const currentBottom = nextTopOf(currentIdx);
+      const direction = e.deltaY > 0 ? 1 : -1;
 
-        const diff = Math.abs(container.scrollTop - offset);
-        if (diff < minDiff) {
-          minDiff = diff;
-          currentIdx = i;
-        }
+      // A section taller than the screen (common on laptops): scroll through
+      // it normally instead of jumping past the content below the fold.
+      const isTall = currentBottom - currentTop > viewH + 4;
+      if (isTall) {
+        if (direction > 0 && y + viewH < currentBottom - 4) return;
+        if (direction < 0 && y > currentTop + 4) return;
       }
 
+      e.preventDefault();
       activeIndex.current = currentIdx;
 
-      const direction = e.deltaY > 0 ? 1 : -1;
+      // Part-way into a short section (after scrolling through a tall one):
+      // going up first aligns to this section's top.
+      if (!isTall && direction < 0 && y > currentTop + 4) {
+        isScrolling.current = true;
+        snapScrollTo(container, currentTop, 900);
+        return;
+      }
+
       const nextIndex = activeIndex.current + direction;
 
       if (nextIndex >= 0 && nextIndex < sections.length) {
         isScrolling.current = true;
         activeIndex.current = nextIndex;
 
-        let targetOffset = 0;
-        if (sections[nextIndex] === "footer") {
-          targetOffset = container.scrollHeight - container.clientHeight;
-        } else {
-          const targetElement = document.getElementById(sections[nextIndex]);
-          if (targetElement) {
-            targetOffset = targetElement.offsetTop;
-          } else {
-            isScrolling.current = false;
-            return;
+        let targetOffset = tops[nextIndex];
+        if (targetOffset === null) {
+          isScrolling.current = false;
+          return;
+        }
+        // Going up into a tall section: land on its last screen, not its top.
+        if (direction < 0) {
+          const prevBottom = nextTopOf(nextIndex);
+          if (prevBottom - targetOffset > viewH + 4) {
+            targetOffset = Math.max(targetOffset, prevBottom - viewH);
           }
         }
+        targetOffset = Math.min(targetOffset, maxScroll);
 
         // 1400ms duration for a beautifully smooth, premium, "little slow" snap
         snapScrollTo(container, targetOffset, 1400);

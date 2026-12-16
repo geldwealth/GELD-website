@@ -403,8 +403,8 @@ export default function Stats({ ref, onScrollDown, isGoldenBg }: StatsProps) {
             >
               <defs>
                 <linearGradient id="archSegmentGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stopColor="#FEFE7B" />
-                  <stop offset="100%" stopColor="#CE953A" />
+                  <stop offset="0%" stopColor="#D8BB63" />
+                  <stop offset="100%" stopColor="#C9A84C" />
                 </linearGradient>
               </defs>
 

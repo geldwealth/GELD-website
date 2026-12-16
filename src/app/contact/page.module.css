@@ -104,7 +104,7 @@
 .logo {
   font-size: 28px;
   font-weight: 700;
-  background: linear-gradient(135deg, #FEFE7B 0%, #CE953A 100%);
+  background: linear-gradient(135deg, #D8BB63 0%, #C9A84C 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   letter-spacing: -0.5px;
@@ -122,12 +122,12 @@
 }
 
 .badgeText {
-  font-family: monospace;
+  font-family: var(--font-display), var(--font-sans-fallback);
   font-size: 11px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 3px;
-  color: #FEFE7B;
+  color: #D8BB63;
 }
 
 .title {
@@ -185,8 +185,8 @@
 
 .submitBtn {
   width: 100%;
-  background: linear-gradient(135deg, #FEFE7B 0%, #CE953A 50%, #9C7924 100%);
-  color: #0a0602;
+  background: linear-gradient(135deg, #D8BB63 0%, #C9A84C 50%, #A9893A 100%);
+  color: #15130F;
   border: none;
   border-radius: 12px;
   padding: 14px;
@@ -246,7 +246,7 @@
 }
 
 .successIcon {
-  color: #CE953A;
+  color: #C9A84C;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -261,7 +261,7 @@
 
 .returnBtn {
   background-color: #ffffff;
-  color: #02040b;
+  color: #15130F;
   font-size: 15px;
   font-weight: 600;
   padding: 12px 28px;
@@ -293,7 +293,7 @@
 }
 
 .secondaryReturnBtn:hover {
-  color: #FEFE7B;
+  color: #D8BB63;
 }
 
 @keyframes slideInUp {

@@ -63,3 +63,31 @@
   width: 100%;
   min-height: 100dvh;
 }
+
+/* Ivory hero band, matching the webinar poster ground */
+.heroBand {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--ivory, #FBF7EE);
+  color: var(--ink, #15130F);
+  overflow: hidden;
+}
+.heroBand::before {
+  content: "";
+  position: absolute;
+  top: -240px;
+  right: -260px;
+  width: 760px;
+  height: 760px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201, 168, 76, 0.22) 0%, rgba(201, 168, 76, 0) 68%);
+  pointer-events: none;
+}
+.heroBand > .wrapper {
+  flex: 1;
+}

@@ -80,12 +80,12 @@
 }
 
 .aboutBadgeText {
-  font-family: monospace;
+  font-family: var(--font-display), var(--font-sans-fallback);
   font-size: var(--subpage-badge-size);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: var(--subpage-badge-tracking);
-  color: #FEFE7B;
+  color: #D8BB63;
 }
 
 .aboutText {
@@ -94,7 +94,7 @@
   font-weight: 400;
   color: rgba(255, 255, 255, 0.35);
   letter-spacing: -0.8px;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: var(--font-sans), var(--font-sans-fallback);
 }
 
 .fadeText {
@@ -103,9 +103,9 @@
 }
 
 .serifItalic {
-  font-family: Georgia, Cambria, "Times New Roman", Times, serif;
-  font-style: italic;
-  font-weight: 400;
+  font-family: var(--font-display), var(--font-sans-fallback);
+  font-style: normal;
+  font-weight: 800;
   color: rgba(255, 255, 255, 0.25);
   transition: color 1.2s ease;
 }
@@ -123,7 +123,7 @@
 }
 
 .revealed .highlightText {
-  color: #FEFE7B;
+  color: #D8BB63;
 }
 
 /* Interactive Product Explorer section */
@@ -164,7 +164,7 @@
 }
 
 .goldText {
-  background: linear-gradient(135deg, #FEFE7B 0%, #CE953A 100%);
+  background: linear-gradient(135deg, #D8BB63 0%, #C9A84C 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -201,7 +201,7 @@
 
 .dropdownArrow {
   transition: transform 0.3s ease;
-  color: #FEFE7B;
+  color: #D8BB63;
 }
 
 .arrowOpen {
@@ -235,12 +235,12 @@
 
 .dropdownItem:hover {
   background: rgba(212, 175, 55, 0.08);
-  color: #FEFE7B;
+  color: #D8BB63;
 }
 
 .dropdownItemActive {
   background: rgba(212, 175, 55, 0.12);
-  color: #FEFE7B;
+  color: #D8BB63;
   font-weight: 700;
 }
 
@@ -277,14 +277,14 @@
 }
 
 .productBadge {
-  font-family: monospace;
+  font-family: var(--font-display), var(--font-sans-fallback);
   font-size: 11px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 2px;
-  color: #FEFE7B;
-  background: rgba(254, 254, 123, 0.05);
-  border: 1px solid rgba(254, 254, 123, 0.15);
+  color: #D8BB63;
+  background: rgba(216, 187, 99, 0.05);
+  border: 1px solid rgba(216, 187, 99, 0.15);
   padding: 4px 12px;
   border-radius: 4px;
 }
@@ -317,7 +317,7 @@
 }
 
 .primaryCtaBtn {
-  background: linear-gradient(135deg, #FEFE7B 0%, #CE953A 100%);
+  background: linear-gradient(135deg, #D8BB63 0%, #C9A84C 100%);
   color: #050505;
   border: none;
   font-size: 14px;
@@ -350,9 +350,9 @@
 }
 
 .secondaryCtaBtn:hover {
-  border-color: #FEFE7B;
-  color: #FEFE7B;
-  background: rgba(254, 254, 123, 0.03);
+  border-color: #D8BB63;
+  color: #D8BB63;
+  background: rgba(216, 187, 99, 0.03);
 }
 
 .explorerRight {
@@ -379,7 +379,7 @@
   height: 100px;
   border-radius: 50%;
   padding: 2.5px;
-  background: linear-gradient(135deg, #FEFE7B 0%, #CE953A 100%);
+  background: linear-gradient(135deg, #D8BB63 0%, #C9A84C 100%);
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
   display: flex;
   flex-direction: column;
@@ -450,7 +450,7 @@
   height: 100px;
   border-radius: 50%;
   padding: 3px;
-  background: linear-gradient(135deg, #FEFE7B 0%, #CE953A 100%);
+  background: linear-gradient(135deg, #D8BB63 0%, #C9A84C 100%);
   box-shadow: 0 8px 25px rgba(206, 149, 58, 0.35);
 }
 
@@ -489,10 +489,10 @@
 
 /* Badge itself spins counter-clockwise to stay upright */
 .orbitalBadgeInner {
-  font-family: monospace;
+  font-family: var(--font-display), var(--font-sans-fallback);
   font-size: 8px;
   font-weight: 700;
-  color: #FEFE7B;
+  color: #D8BB63;
   background: rgba(20, 20, 20, 0.9);
   border: 1px solid rgba(212, 175, 55, 0.3);
   padding: 4px 8px;
@@ -545,7 +545,7 @@
 .blockVal {
   font-size: 18px;
   font-weight: 700;
-  color: #FEFE7B;
+  color: #D8BB63;
 }
 
 .blockLbl {
@@ -622,7 +622,7 @@
 }
 
 .pmsCompareCardHighlight .pmsCompareVal {
-  color: #FEFE7B;
+  color: #D8BB63;
 }
 
 .pmsCompareNote {
@@ -676,7 +676,7 @@
 }
 
 .goldBar {
-  background: linear-gradient(180deg, #FEFE7B 0%, #CE953A 100%);
+  background: linear-gradient(180deg, #D8BB63 0%, #C9A84C 100%);
   border-color: transparent;
   box-shadow: 0 8px 25px rgba(206, 149, 58, 0.25);
 }
@@ -712,7 +712,7 @@
 }
 
 .callBtn {
-  background: linear-gradient(135deg, #FEFE7B 0%, #CE953A 100%);
+  background: linear-gradient(135deg, #D8BB63 0%, #C9A84C 100%);
   color: #0c0d12;
   border: none;
   font-size: 13px;
@@ -815,7 +815,7 @@
     rgba(4, 32, 24, 0.55) 0%,
     rgba(8, 8, 8, 0.98) 100%
   ) !important;
-  border: 1.5px solid #CE953A !important;
+  border: 1.5px solid #C9A84C !important;
   box-shadow: 
     0 15px 40px rgba(0, 0, 0, 0.7),
     0 0 30px rgba(212, 175, 55, 0.08) !important;
@@ -843,7 +843,7 @@
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background: #CE953A;
+  background: #C9A84C;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -880,13 +880,13 @@
 .catalogValue {
   font-size: 26px;
   font-weight: 700;
-  color: #FEFE7B;
+  color: #D8BB63;
   letter-spacing: -0.5px;
   margin-top: 4px;
 }
 
 .catalogCtaBtn {
-  background: #CE953A;
+  background: #C9A84C;
   color: #0c0d12;
   border: none;
   font-size: 13.5px;
@@ -901,7 +901,7 @@
 }
 
 .catalogCtaBtn:hover {
-  background: #FEFE7B;
+  background: #D8BB63;
   box-shadow: 0 4px 15px rgba(206, 149, 58, 0.4);
 }
 
@@ -932,7 +932,7 @@
 }
 
 .checkmarkIcon {
-  color: #FEFE7B;
+  color: #D8BB63;
   flex-shrink: 0;
   margin-top: 3px;
 }
@@ -1128,7 +1128,7 @@
 }
 
 .strategyBar {
-  background: linear-gradient(90deg, #CE953A 0%, #FEFE7B 100%);
+  background: linear-gradient(90deg, #C9A84C 0%, #D8BB63 100%);
   box-shadow: 0 4px 15px rgba(206, 149, 58, 0.2);
 }
 

@@ -55,12 +55,12 @@
 }
 
 .badgeText {
-  font-family: monospace;
+  font-family: var(--font-display), var(--font-sans-fallback);
   font-size: 11px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 3px;
-  color: #FEFE7B;
+  color: #D8BB63;
 }
 
 .title {
@@ -72,7 +72,7 @@
 }
 
 .goldText {
-  background: linear-gradient(135deg, #FEFE7B 0%, #CE953A 100%);
+  background: linear-gradient(135deg, #D8BB63 0%, #C9A84C 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -151,7 +151,7 @@
 }
 
 .submitBtn {
-  background: linear-gradient(135deg, #FEFE7B 0%, #CE953A 100%);
+  background: linear-gradient(135deg, #D8BB63 0%, #C9A84C 100%);
   color: #030303;
   border: none;
   font-size: 15px;

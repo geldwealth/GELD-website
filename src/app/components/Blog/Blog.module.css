@@ -88,12 +88,12 @@
 }
 
 .aboutBadgeText {
-  font-family: monospace;
+  font-family: var(--font-display), var(--font-sans-fallback);
   font-size: var(--subpage-badge-size);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: var(--subpage-badge-tracking);
-  color: #FEFE7B;
+  color: #D8BB63;
 }
 
 .aboutText {
@@ -102,7 +102,7 @@
   font-weight: 400;
   color: rgba(255, 255, 255, 0.35);
   letter-spacing: -0.8px;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: var(--font-sans), var(--font-sans-fallback);
 }
 
 .fadeText {
@@ -111,9 +111,9 @@
 }
 
 .serifItalic {
-  font-family: Georgia, Cambria, "Times New Roman", Times, serif;
-  font-style: italic;
-  font-weight: 400;
+  font-family: var(--font-display), var(--font-sans-fallback);
+  font-style: normal;
+  font-weight: 800;
   color: rgba(255, 255, 255, 0.25);
   transition: color 1.2s ease;
 }
@@ -131,7 +131,7 @@
 }
 
 .revealed .highlightText {
-  color: #FEFE7B;
+  color: #D8BB63;
 }
 
 @media (max-width: 768px) {
