@@ -89,6 +89,14 @@ export default function Landing({ data }: { data: LandingData }) {
           </div>
         </div>
 
+        {past && (
+          <div className={styles.posterWrap}>
+            <div className={styles.posterFrame}>
+              <Image src="/events/anil-jha-vikas-khemani.jpg" alt="Anil Jha with fund manager Vikas Khemani" width={900} height={1000} className={styles.posterImg} priority sizes="(max-width: 900px) 90vw, 420px" />
+            </div>
+          </div>
+        )}
+
         {!past && data.poster && (
           <div className={styles.posterWrap}>
             <div className={styles.posterFrame}>
