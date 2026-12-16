@@ -2,7 +2,7 @@ import React from "react";
 import Image from "next/image";
 import styles from "./Landing.module.css";
 import Countdown from "./Countdown";
-import ReserveForm from "./ReserveForm";
+import CtaLink from "./CtaLink";
 import MetaPixel from "./MetaPixel";
 import type { LandingData } from "../../lib/landingWebinar";
 import { INSTAGRAM_URL } from "../../lib/webinarPoster";
@@ -10,18 +10,28 @@ import { INSTAGRAM_URL } from "../../lib/webinarPoster";
 const SITE = "https://www.geldwealth.com";
 const PHONE = "+91 99208 43829";
 
-const FAQS = [
-  { q: "Is the webinar really free?", a: "Yes. There is no fee and no sales pitch. It is an educational session." },
-  { q: "How do I join?", a: "Reserve your seat and register on Zoom. You will get the joining link by email before the session." },
-  { q: "Who is it for?", a: "Working professionals, business owners and families who want a clearer plan for their money, from first-time investors to experienced ones." },
-  { q: "Is this investment advice?", a: "No. The session is for education only. For advice on your own portfolio, book a free Wealth Checkup with our team." },
-];
+function faqs(viaZoom: boolean) {
+  return [
+    { q: "Is the webinar really free?", a: "Yes. There is no fee and no sales pitch. It is an educational session." },
+    {
+      q: "How do I join?",
+      a: viaZoom
+        ? "Tap \"Reserve my free seat\" and register on Zoom with your name and email. Zoom will email you your joining link."
+        : "Tap \"Get the next date on WhatsApp\" and send us the message. We will share the date and Zoom joining link for the next session.",
+    },
+    { q: "Who is it for?", a: "Working professionals, business owners and families who want a clearer plan for their money, from first-time investors to experienced ones." },
+    { q: "Is this investment advice?", a: "No. The session is for education only. For advice on your own portfolio, book a free Wealth Checkup with our team." },
+  ];
+}
 
 // Hides the main site header, footer and side icons on this landing page.
 const HIDE_CHROME = `.app-header-container,.page-scroll-container>footer,aside[aria-label="Social media links"]{display:none!important}`;
 
 export default function Landing({ data }: { data: LandingData }) {
   const past = data.isPast;
+  // Booked session with a Zoom link: buttons lead to Zoom registration.
+  // Otherwise they lead to WhatsApp for the next date.
+  const viaZoom = !past && Boolean(data.registerUrl);
   const topic = data.topics?.[0];
   const topicTitle = past
     ? "Next GELD webinar"
@@ -41,7 +51,7 @@ export default function Landing({ data }: { data: LandingData }) {
             <span className={styles.brandSub}>WEALTH</span>
           </span>
         </a>
-        <a href="#reserve" className={styles.barCta}>{past ? "Get notified" : "Reserve your seat"}</a>
+        <CtaLink className={styles.barCta}>{viaZoom ? "Reserve free seat" : "WhatsApp us"}</CtaLink>
       </header>
 
       {/* Hero */}
@@ -62,7 +72,7 @@ export default function Landing({ data }: { data: LandingData }) {
               </h1>
               <p className={styles.sub}>
                 Every few Saturdays we host a free live session with one of India&apos;s top fund managers.
-                Leave your details and we&apos;ll send you the next date and joining link.
+                Message us on WhatsApp and we&apos;ll send you the next date and joining link.
               </p>
             </>
           ) : (
@@ -78,16 +88,20 @@ export default function Landing({ data }: { data: LandingData }) {
             </>
           )}
           <div className={styles.actions}>
-            <a href="#reserve" className={styles.btnDark}>{past ? "Notify me" : "Reserve your seat"}</a>
-            {past ? (
+            <CtaLink className={styles.btnDark}>{viaZoom ? "Reserve my free seat" : "Get the next date on WhatsApp"}</CtaLink>
+            {past && (
               <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className={styles.btnLink}>Follow us on Instagram</a>
-            ) : (
-              data.registerUrl && (
-                <a href={data.registerUrl} target="_blank" rel="noopener noreferrer" className={styles.btnLink}>Register on Zoom</a>
-              )
             )}
           </div>
         </div>
+
+        {past && (
+          <div className={styles.posterWrap}>
+            <div className={styles.posterFrame}>
+              <Image src="/events/anil-jha-vikas-khemani.jpg" alt="Anil Jha with fund manager Vikas Khemani" width={900} height={1000} className={styles.posterImg} priority sizes="(max-width: 900px) 90vw, 420px" />
+            </div>
+          </div>
+        )}
 
         {!past && data.poster && (
           <div className={styles.posterWrap}>
@@ -194,16 +208,37 @@ export default function Landing({ data }: { data: LandingData }) {
       <section id="reserve" className={`${styles.section} ${styles.dark}`}>
         <div className={`${styles.inner} ${styles.reserve}`}>
           <div>
-            <p className={styles.label}>{past ? "Get notified" : "Reserve your seat"}</p>
+            <p className={styles.label}>{past ? "Next session" : "Reserve your seat"}</p>
             <h2 className={styles.h2}>{past ? "Be first to hear about the next session." : "One hour that could change how you invest."}</h2>
             <p className={styles.reserveText}>
               {past
-                ? "Leave your details and we'll send the date and joining link as soon as the next session is announced."
-                : "Drop your details and we'll send you the joining link and a reminder before we go live."}
+                ? "We'll send you the date and joining link as soon as the next session is announced."
+                : "It's free, and you can ask the speakers your questions live."}
             </p>
             {!past && <Countdown to={data.eventDateTime} />}
           </div>
-          <ReserveForm topic={topicTitle} ctaLabel={past ? "Notify me" : "Reserve my seat"} />
+          <div className={styles.ctaCard}>
+            <p className={styles.ctaCardLabel}>{viaZoom ? "Free seat" : "Next date"}</p>
+            <p className={styles.ctaCardTitle}>{viaZoom ? "Register on Zoom in under a minute" : "Get the date on WhatsApp"}</p>
+            <ol className={styles.ctaSteps}>
+              <li><b>1</b>Tap the button below.</li>
+              {viaZoom ? (
+                <>
+                  <li><b>2</b>Add your name and email on the Zoom page.</li>
+                  <li><b>3</b>Zoom emails you your joining link.</li>
+                </>
+              ) : (
+                <>
+                  <li><b>2</b>Send the message that opens in WhatsApp.</li>
+                  <li><b>3</b>We send you the date and joining link.</li>
+                </>
+              )}
+            </ol>
+            <CtaLink className={styles.btnDark}>{viaZoom ? "Reserve my free seat" : "Open WhatsApp"}</CtaLink>
+            <p className={styles.ctaNote}>
+              {viaZoom ? "Opens the Zoom registration page for this session." : `Opens a chat with GELD Wealth on ${PHONE}.`}
+            </p>
+          </div>
         </div>
       </section>
 
@@ -212,7 +247,7 @@ export default function Landing({ data }: { data: LandingData }) {
         <div className={styles.inner}>
           <p className={styles.labelDark}>Questions</p>
           <div className={styles.faqs}>
-            {FAQS.map((f) => (
+            {faqs(viaZoom).map((f) => (
               <details key={f.q} className={styles.faq}>
                 <summary>{f.q}</summary>
                 <p>{f.a}</p>
