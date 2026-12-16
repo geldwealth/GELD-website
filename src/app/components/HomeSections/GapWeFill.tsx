@@ -22,7 +22,7 @@ const OPTIONS = [
   {
     tag: "Fixed income",
     title: "Steady income with 14.4% secured returns",
-    text: "From one of India's top conglomerates, well above a bank FD. We explain the risk and lock-in before you invest.",
+    text: "Do better than a bank FD, with a secured option from one of India's top conglomerates.",
   },
 ];
 
