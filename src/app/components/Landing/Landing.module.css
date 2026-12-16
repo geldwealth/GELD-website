@@ -183,16 +183,16 @@
 /* Reserve */
 .reserve { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
 .reserveText { margin: 14px 0 20px; color: var(--cream2); font-size: 17px; line-height: 1.6; }
-.form { display: flex; flex-direction: column; gap: 14px; padding: 26px; border-radius: 22px; background: var(--ivory); color: var(--ink); }
-.field { display: flex; flex-direction: column; gap: 6px; }
-.field span { font-family: var(--font-display), var(--font-sans-fallback); font-weight: 700; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: var(--goldText); }
-.field input {
-  width: 100%; padding: 13px 14px; border-radius: 12px; border: 1px solid var(--hair);
-  background: #fff; color: var(--ink); font: inherit; font-size: 16px;
+.ctaCard { display: flex; flex-direction: column; gap: 16px; padding: 28px; border-radius: 22px; background: var(--ivory); color: var(--ink); }
+.ctaCardLabel { margin: 0; font-family: var(--font-display), var(--font-sans-fallback); font-weight: 700; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: var(--goldText); }
+.ctaCardTitle { margin: 0; font-family: var(--font-display), var(--font-sans-fallback); font-weight: 800; font-size: 26px; line-height: 1.1; color: var(--ink); }
+.ctaSteps { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; color: var(--ink2); font-size: 16px; line-height: 1.45; }
+.ctaSteps li { display: flex; align-items: center; gap: 12px; }
+.ctaSteps b {
+  flex: none; width: 28px; height: 28px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+  background: var(--gold); color: var(--ink); font-family: var(--font-display), var(--font-sans-fallback); font-weight: 800; font-size: 14px;
 }
-.field input:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
-.formError { margin: 0; color: #B3261E; font-size: 14px; }
-.formNote { margin: 0; color: var(--ink2); font-size: 12px; }
+.ctaNote { margin: 0; color: var(--ink2); font-size: 13px; }
 
 /* FAQ */
 .faqs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
