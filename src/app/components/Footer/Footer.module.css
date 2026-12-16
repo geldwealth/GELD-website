@@ -213,3 +213,6 @@
 @media (max-width: 768px) {
   .livePill { display: none; }
 }
+@media (max-height: 760px) and (min-width: 769px) {
+  .footer { height: 72px; padding-bottom: 14px; }
+}

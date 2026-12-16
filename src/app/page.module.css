@@ -91,3 +91,9 @@
 .heroBand > .wrapper {
   flex: 1;
 }
+@media (min-width: 769px) {
+  .heroBand > .wrapper { padding-left: 76px; }
+}
+@media (max-height: 760px) and (min-width: 769px) {
+  .heroBand > .wrapper { padding-top: 84px; }
+}
