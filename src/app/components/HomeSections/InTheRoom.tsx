@@ -34,15 +34,16 @@ export default function InTheRoom({
         <div className={styles.eventsGrid}>
           {eventReels.map((r) => (
             <a key={r.url} href={r.url} target="_blank" rel="noopener noreferrer" className={styles.reel}>
-              <Image src={r.cover} alt={r.title} fill sizes="(max-width: 560px) 100vw, 30vw" className={styles.reelImg} />
+              <Image src={r.cover} alt={r.title} fill sizes="(max-width: 560px) 50vw, 25vw" className={styles.reelImg} style={r.focus ? { objectPosition: r.focus } : undefined} />
               <span className={styles.reelShade} />
               <span className={styles.reelPlay} aria-hidden="true">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="8 5 19 12 8 19 8 5" /></svg>
               </span>
               <span className={styles.reelText}>
-                <span className={styles.reelDate}>{r.date} · Watch on Instagram</span>
+                <span className={styles.reelDate}>{r.date}</span>
                 <h3 className={styles.reelTitle}>{r.title}</h3>
                 <p className={styles.reelCaption}>{r.caption}</p>
+                <span className={styles.reelWatch}>Watch on Instagram →</span>
               </span>
             </a>
           ))}

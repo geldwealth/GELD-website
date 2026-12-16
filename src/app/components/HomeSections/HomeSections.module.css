@@ -277,3 +277,6 @@
 .photoCap strong { font-family: var(--font-display), var(--font-sans-fallback); font-weight: 800; font-size: 15px; color: #F6F1E4; }
 
 .inner { position: relative; z-index: 1; }
+
+.reelShade { background: linear-gradient(180deg, rgba(22, 20, 15, 0) 28%, rgba(22, 20, 15, 0.9) 58%, #16140F 100%); }
+.reelWatch { margin-top: 4px; font-family: var(--font-display), var(--font-sans-fallback); font-weight: 700; font-size: 14px; color: #C9A84C; }

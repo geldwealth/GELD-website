@@ -6,6 +6,8 @@ export type EventReel = {
   caption: string;
   date: string;
   cover: string;
+  /** CSS object-position for the cover crop */
+  focus?: string;
   url: string;
 };
 
@@ -21,6 +23,7 @@ export const eventReels: EventReel[] = [
     caption: "My biggest takeaways from the study with Raamdeo Agrawal, in under a minute.",
     date: "December 2026",
     cover: "/events/reel-wealth-creation-study.jpg",
+    focus: "center 58%",
     url: "https://www.instagram.com/reel/DgzkrE4RtZj/",
   },
   {
@@ -28,6 +31,7 @@ export const eventReels: EventReel[] = [
     caption: "100 investors, India's top fund managers, and zero hesitation in asking the hard questions.",
     date: "October 2026",
     cover: "/events/reel-fund-manager-meet.jpg",
+    focus: "center 82%",
     url: "https://www.instagram.com/reel/De9EJ-UR8-4/",
   },
 ];
