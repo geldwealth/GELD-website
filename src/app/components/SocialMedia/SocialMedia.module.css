@@ -547,6 +547,11 @@
   transform: translateX(-50%) translateY(0);
 }
 
+/* The "View post" pill takes the play button's place on hover. */
+.card:hover .playBadge {
+  opacity: 0;
+}
+
 .redirectIcon {
   color: #D8BB63;
   width: 14px;
@@ -1142,4 +1147,5 @@
   box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
   z-index: 4;
   pointer-events: none;
+  transition: opacity 0.25s ease;
 }
