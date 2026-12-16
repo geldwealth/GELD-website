@@ -213,8 +213,8 @@
   color: #C9A84C;
 }
 .lead { color: #D6CEBD; }
-.btnPrimary { background: #C9A84C; color: #15130F; font-family: var(--font-display), var(--font-sans-fallback); font-size: 17px; padding: 16px 30px; }
-.btnGhost { border-color: rgba(201, 168, 76, 0.6); color: #C9A84C; font-family: var(--font-display), var(--font-sans-fallback); font-size: 17px; padding: 16px 30px; }
+.btnPrimary { background: #C9A84C; color: #15130F; font-family: var(--font-display), var(--font-sans-fallback); font-size: 18px; padding: 17px 32px; }
+.btnGhost { border-color: rgba(201, 168, 76, 0.6); color: #C9A84C; font-family: var(--font-display), var(--font-sans-fallback); font-size: 18px; padding: 17px 32px; }
 
 /* Ivory variant (poster ground) */
 .ivory { background: #FBF7EE; color: #15130F; overflow: hidden; }

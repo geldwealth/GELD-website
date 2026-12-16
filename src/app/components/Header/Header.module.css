@@ -113,7 +113,7 @@
 
 .navLink {
   color: rgba(255, 255, 255, 0.88);
-  font-size: clamp(14px, 1.1vw, 16px);
+  font-size: clamp(15px, 1.15vw, 17px);
   font-weight: 500;
   transition: color 0.2s ease, transform 0.2s ease;
   display: flex;
@@ -149,7 +149,7 @@
   background: linear-gradient(135deg, #D8BB63 0%, #C9A84C 100%);
   color: #15130F;
   border: none;
-  font-size: clamp(14px, 1.1vw, 16px);
+  font-size: clamp(15px, 1.15vw, 17px);
   font-weight: 600;
   padding: 12px clamp(20px, 1.8vw, 28px);
   border-radius: 9999px;
@@ -215,7 +215,7 @@
   }
 
   .navLink {
-    font-size: 14px;
+    font-size: 15px;
   }
 }
 
