@@ -167,7 +167,7 @@
 
 .secondaryCta {
   color: rgba(255, 255, 255, 0.8);
-  font-size: 15px;
+  font-size: 17px;
   font-weight: 500;
   transition: color 0.2s ease, transform 0.2s ease;
 }
@@ -675,9 +675,9 @@
   color: #F6F1E4;
   font-family: var(--font-display), var(--font-sans-fallback);
   font-weight: 700;
-  font-size: 17px;
+  font-size: 18px;
   letter-spacing: 0.3px;
-  padding: 16px 30px;
+  padding: 18px 34px;
 }
 .primaryCta:hover {
   background-color: #2a261d;
@@ -756,7 +756,8 @@
   .hero { padding: 16px 0 24px; gap: 32px; }
   .heroLeft { gap: 16px; }
   .subtitle { font-size: 16px; line-height: 1.55; }
-  .primaryCta { padding: 13px 24px; font-size: 15px; }
+  .primaryCta { padding: 15px 30px; font-size: 17px; }
+  .secondaryCta { font-size: 17px; }
   .facesCard { padding: 22px; gap: 14px; }
   .face { width: 60px; height: 60px; }
 }

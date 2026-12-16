@@ -206,15 +206,15 @@
 .title em { font-family: inherit; font-style: normal; font-weight: 900; color: #C9A84C; }
 .badge {
   font-family: var(--font-display), var(--font-sans-fallback);
-  font-size: 13px;
+  font-size: 15px;
   letter-spacing: 4px;
   background: transparent;
   border: 1px solid rgba(201, 168, 76, 0.55);
   color: #C9A84C;
 }
 .lead { color: #D6CEBD; }
-.btnPrimary { background: #C9A84C; color: #15130F; font-family: var(--font-display), var(--font-sans-fallback); font-size: 16px; }
-.btnGhost { border-color: rgba(201, 168, 76, 0.6); color: #C9A84C; font-family: var(--font-display), var(--font-sans-fallback); font-size: 16px; }
+.btnPrimary { background: #C9A84C; color: #15130F; font-family: var(--font-display), var(--font-sans-fallback); font-size: 17px; padding: 16px 30px; }
+.btnGhost { border-color: rgba(201, 168, 76, 0.6); color: #C9A84C; font-family: var(--font-display), var(--font-sans-fallback); font-size: 17px; padding: 16px 30px; }
 
 /* Ivory variant (poster ground) */
 .ivory { background: #FBF7EE; color: #15130F; overflow: hidden; }

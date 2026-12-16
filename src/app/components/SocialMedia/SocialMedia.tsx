@@ -250,6 +250,20 @@ export default function SocialMedia({
     };
   }, [activeRef]);
 
+  // "In view" means most of the section is on screen. The slider opens on
+  // Instagram every time someone arrives here, and only moves on while they watch.
+  const [inView, setInView] = useState(false);
+  useEffect(() => {
+    const current = activeRef.current;
+    if (!current) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting && entry.intersectionRatio >= 0.4),
+      { threshold: [0, 0.4, 0.6] }
+    );
+    observer.observe(current);
+    return () => observer.disconnect();
+  }, [activeRef]);
+
   const go = useCallback(
     (dir: number) => setActiveIndex((prev) => prev + dir),
     []
@@ -268,17 +282,19 @@ export default function SocialMedia({
     [n]
   );
 
-  // Start on the first card (Instagram) and only autoplay once the section is on screen.
+  // Open on Instagram (the first card) whenever the section comes into view,
+  // and autoplay only while it stays in view, so LinkedIn never shows first.
   useEffect(() => {
-    if (!AUTOPLAY_MS || !isVisible) return;
+    if (!inView) return;
+    goTo(0);
+    if (!AUTOPLAY_MS) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduced) return;
-    setActiveIndex(0);
     const id = window.setInterval(() => {
       if (!pausedRef.current) go(1);
     }, AUTOPLAY_MS);
     return () => window.clearInterval(id);
-  }, [go, isVisible]);
+  }, [go, goTo, inView]);
 
   const onKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === "ArrowLeft") go(-1);
