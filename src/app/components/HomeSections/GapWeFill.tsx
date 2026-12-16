@@ -7,22 +7,22 @@ import ScrollButton from "../ScrollButton/ScrollButton";
 import { useReveal } from "./useReveal";
 
 // The gap we fill: options most investors are never shown.
-// Keep product names and return figures out of this copy.
+// Aastha's call (16 Dec 2026): show the 14.4% figure but never name the issuing group.
 const OPTIONS = [
-  {
-    tag: "Fixed income",
-    title: "Steady income from a group you already trust",
-    text: "A fixed-income option from one of India's best-known business houses, paying well above a bank FD. We explain the credit risk and lock-in before you invest.",
-  },
   {
     tag: "Private equity",
     title: "Get in before the IPO",
-    text: "Own a piece of fast-growing private companies before they list, through funds usually open only to big investors.",
+    text: "Invest early in companies like Zepto and Haldiram's, before they list. These deals are not available in the grey market.",
   },
   {
     tag: "Stock portfolios",
     title: "India's top fund managers, from ₹2.5 lakh",
-    text: "Focused portfolios run by the same managers big investors use, without needing crores to start.",
+    text: "Choose from 20 to 25 automated stock portfolios, each managed by a fund manager.",
+  },
+  {
+    tag: "Fixed income",
+    title: "Steady income with 14.4% secured returns",
+    text: "From one of India's top conglomerates, well above a bank FD. We explain the risk and lock-in before you invest.",
   },
 ];
 

@@ -59,7 +59,7 @@ export default function About({ ref, onScrollDown }: AboutProps) {
 
         {/* Main Paragraph */}
         <p className={styles.aboutText}>
-          <span className={styles.serifItalic}>12 mutual funds. 3 FDs. 2 policies. Some stocks a friend suggested.</span>{" "}
+          <span className={styles.fadeText}>12 mutual funds. 3 FDs. 2 policies. Some stocks a friend suggested.</span>{" "}
           <span className={styles.highlightText}>Most people we meet have plenty of investments and no plan.</span>{" "}
           <span className={styles.fadeText}>We turn everything you own into one clear plan, built around your goals,</span>{" "}
           <span className={styles.fadeText}>and stay with you through every market.</span>

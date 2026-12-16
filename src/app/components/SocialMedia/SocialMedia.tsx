@@ -13,6 +13,7 @@ import type { LatestSocial } from "../../lib/socialPosts";
 interface SocialMediaPost {
   embedUrl: string;
   imageUrl?: string;
+  focus?: string;
   postUrl: string;
   title: string;
   comment: string;
@@ -70,11 +71,12 @@ const DRAG_THRESHOLD = 6;
 
 const baseSocialMediaPosts: SocialMediaPost[] = [
   {
-    embedUrl: "https://www.instagram.com/reel/DgK1annti7W/embed/",
-    imageUrl: "https://cdn.sanity.io/images/rg4sn4ug/production/e5274ab75ae735987c5d572ba66b3d676bb14ab6-810x1438.jpg",
-    postUrl: "https://www.instagram.com/reel/DgK1annti7W/",
+    embedUrl: "https://www.instagram.com/reel/DgzkrE4RtZj/embed/",
+    imageUrl: "https://cdn.sanity.io/images/rg4sn4ug/production/79a725319b73c60d0e2311870dae9de956f2d0f9-810x1438.jpg",
+    focus: "7% 47%",
+    postUrl: "https://www.instagram.com/reel/DgzkrE4RtZj/",
     title: "Latest on Instagram",
-    comment: "Gold is a seat belt. Not an engine.",
+    comment: "My biggest takeaways from the 31st Annual Wealth Creation Study, with Raamdeo Agrawal.",
     name: "Official Instagram",
     role: "@geld.wealth",
     profileUrl: "https://www.instagram.com/geld.wealth/",
@@ -188,7 +190,7 @@ export default function SocialMedia({
               ? latest?.linkedin
               : undefined;
         return l
-          ? { ...p, embedUrl: l.embedUrl, postUrl: l.postUrl, comment: l.caption, imageUrl: l.imageUrl || p.imageUrl }
+          ? { ...p, embedUrl: l.embedUrl, postUrl: l.postUrl, comment: l.caption, imageUrl: l.imageUrl || p.imageUrl, focus: l.imageUrl ? l.focus : p.focus }
           : p;
       }),
     [latest]
@@ -425,7 +427,7 @@ export default function SocialMedia({
                   onClick={() => handleCardClick(i, isActive)}
                 >
                   <div className={styles.cardInner}>
-                    <div className={styles.media}>
+                    <div className={`${styles.media} ${t.platform === "instagram" ? styles.mediaReel : ""}`}>
                       {t.platform === "google" ? (
                         <iframe
                           title="Geld Wealth Google Maps Office Location"
@@ -442,7 +444,7 @@ export default function SocialMedia({
                             src={t.imageUrl}
                             alt={t.comment}
                             className={styles.socialImage}
-                            style={{ objectPosition: "top center" }}
+                            style={{ objectPosition: t.focus || (t.platform === "instagram" ? "50% 30%" : "top center") }}
                             loading="lazy"
                           />
                           {t.platform === "instagram" && (

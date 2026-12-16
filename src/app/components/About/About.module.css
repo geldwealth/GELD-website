@@ -95,15 +95,6 @@
   transition: color 1.2s ease;
 }
 
-/* Serif Italic */
-.serifItalic {
-  font-family: var(--font-display), var(--font-sans-fallback);
-  font-style: normal;
-  font-weight: 800;
-  color: rgba(21, 19, 15, 0.45);
-  transition: color 1.2s ease;
-}
-
 /* Highlight Text Animation */
 .highlightText {
   font-weight: 700;
@@ -112,7 +103,6 @@
   transition: color 1.8s cubic-bezier(0.2, 1, 0.3, 1) 0.5s;
 }
 
-.revealed .serifItalic,
 .revealed .fadeText {
   color: rgba(21, 19, 15, 0.65);
 }

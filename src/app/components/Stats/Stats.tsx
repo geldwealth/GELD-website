@@ -13,7 +13,7 @@ interface StatsProps {
 
 const slides = [
   { value: 39, decimals: 0, prefix: "", suffix: " Years", label: "Combined market experience leading our advisory" },
-  { value: 2500, decimals: 0, prefix: "", suffix: "+", label: "Investors guided across India" },
+  { value: 10, decimals: 0, prefix: "", suffix: "K+", label: "Investors guided across India" },
   { value: 8, decimals: 0, prefix: "", suffix: "+", label: "Fund houses under one roof" }
 ];
 

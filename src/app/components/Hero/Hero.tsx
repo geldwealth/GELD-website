@@ -17,17 +17,13 @@ export default function Hero() {
   return (
     <main className={styles.hero}>
       <div className={styles.heroLeft}>
-        <span className={styles.kicker}>
-          <span className={styles.kickerBar} aria-hidden="true" />
-          GELD Wealth · Lower Parel, Mumbai
-        </span>
         <h1 className={styles.title}>
           Steady <span className={styles.serifText}> Advice.</span>
           <span className={styles.subtitleRow}>Every Market</span>
         </h1>
         <p className={styles.subtitle}>
           One clear plan for all your money, with access to India&apos;s top fund
-          managers. From a Lower Parel team you can actually meet.
+          managers. From a team you can actually meet.
         </p>
         <div className={styles.heroActions}>
           <div className={styles.primaryCtaWrapper}>
