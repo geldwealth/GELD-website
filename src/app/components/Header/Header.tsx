@@ -13,6 +13,10 @@ export default function Header() {
   const pathname = usePathname();
   const [activeSection, setActiveSection] = useState("hero");
   const [visibleSection, setVisibleSection] = useState("hero");
+  // Re-render once after mount so the header colour always matches the
+  // section behind it (the server render can disagree on first load).
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
   const [showHeader, setShowHeader] = useState(true);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const lastScrollY = useRef(0);
@@ -127,7 +131,7 @@ export default function Header() {
   const isHeaderDark = (pathname === "/" && ["hero", "about", "how-it-works", "stats", "socialmedia", "faq"].includes(visibleSection)) || pathname === "/about";
 
   return (
-    <header className={`${styles.header} ${isHeaderDark ? styles.headerDark : ""} ${showHeader ? "" : styles.headerHidden} ${isMobileMenuOpen ? styles.headerMobileOpen : ""}`}>
+    <header className={`${styles.header} ${isHeaderDark ? styles.headerDark : ""} ${showHeader ? "" : styles.headerHidden} ${isMobileMenuOpen ? styles.headerMobileOpen : ""} ${mounted ? "is-mounted" : ""}`}>
       <Link href="/" className={styles.logoLink} onClick={() => setIsMobileMenuOpen(false)}>
         <div className={styles.logoWrapper}>
           <Image
