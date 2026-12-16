@@ -8,7 +8,7 @@ import type { LandingData } from "../../lib/landingWebinar";
 import { INSTAGRAM_URL } from "../../lib/webinarPoster";
 
 const SITE = "https://www.geldwealth.com";
-const PHONE = "+91 99208 43829";
+const PHONE = "+91\u00a099208\u00a043829"; // non-breaking spaces keep the number on one line
 
 function faqs(viaZoom: boolean) {
   return [
