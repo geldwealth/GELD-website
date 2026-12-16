@@ -100,6 +100,14 @@ type WebinarDoc = {
 
 export async function getWebinarPoster(): Promise<WebinarPoster> {
   const details = await getWebinarDetails();
+  if (details?.isPast) {
+    // Don't show last week's poster once that session is over.
+    return {
+      src: "/events/anil-jha-vikas-khemani.jpg",
+      alt: "Anil Jha with fund manager Vikas Khemani",
+      details,
+    };
+  }
   try {
     const data = await client.fetch<WebinarDoc>(
       WEBINAR_QUERY,
