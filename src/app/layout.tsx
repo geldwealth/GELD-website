@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { League_Spartan, Poppins } from "next/font/google";
+import localFont from "next/font/local";
 import Script from "next/script";
 import "./globals.css";
 import AppChrome from "./components/AppChrome/AppChrome";
@@ -9,20 +9,24 @@ const GTM_ID = "GTM-KJQ84X74";
 
 // Same type system as the GELD webinar posters:
 // League Spartan for headings and labels, Poppins for body text.
-const poppins = Poppins({
+// Self-hosted (SIL Open Font License) so builds never depend on Google Fonts.
+const poppins = localFont({
   variable: "--font-sans",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
   display: "swap",
   preload: true,
+  src: [
+    { path: "./fonts/Poppins-Regular.woff", weight: "400", style: "normal" },
+    { path: "./fonts/Poppins-Medium.woff", weight: "500", style: "normal" },
+    { path: "./fonts/Poppins-SemiBold.woff", weight: "600", style: "normal" },
+    { path: "./fonts/Poppins-Bold.woff", weight: "700", style: "normal" },
+  ],
 });
 
-const leagueSpartan = League_Spartan({
+const leagueSpartan = localFont({
   variable: "--font-display",
-  subsets: ["latin"],
-  weight: ["500", "600", "700", "800", "900"],
   display: "swap",
   preload: true,
+  src: [{ path: "./fonts/LeagueSpartan-Variable.woff", weight: "100 900", style: "normal" }],
 });
 
 export const metadata: Metadata = {
