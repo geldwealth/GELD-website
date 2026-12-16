@@ -22,6 +22,17 @@ const nextConfig: NextConfig = {
   },
   // @ts-ignore
   allowedDevOrigins: ["192.168.29.244", "localhost", "192.168.0.167", "192.168.1.14"],
+  // lp.geldwealth.com (the ads landing page) is served by this same app.
+  async rewrites() {
+    return {
+      beforeFiles: [
+        { source: "/", has: [{ type: "host", value: "lp.geldwealth.com" }], destination: "/lp" },
+        { source: "/thank-you", has: [{ type: "host", value: "lp.geldwealth.com" }], destination: "/lp/thank-you" },
+      ],
+      afterFiles: [],
+      fallback: [],
+    };
+  },
   async redirects() {
     return [
       { source: "/home", destination: "/", permanent: true },
