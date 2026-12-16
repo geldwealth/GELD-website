@@ -14,7 +14,7 @@ interface StatsProps {
 const slides = [
   { value: 39, decimals: 0, prefix: "", suffix: " Years", label: "Combined market experience leading our advisory" },
   { value: 2500, decimals: 0, prefix: "", suffix: "+", label: "Investors guided across India" },
-  { value: 100, decimals: 0, prefix: "", suffix: "%", label: "Regulator compliant" }
+  { value: 8, decimals: 0, prefix: "", suffix: "+", label: "Fund houses under one roof" }
 ];
 
 const ARC_CX = 500;
@@ -77,7 +77,7 @@ export default function Stats({ ref, onScrollDown, isGoldenBg }: StatsProps) {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [displaySlide, setDisplaySlide] = useState(0);
   const [isTransitioning, setIsTransitioning] = useState(false);
-  const [animatedValue, setAnimatedValue] = useState(0);
+  const [animatedValue, setAnimatedValue] = useState(slides[0].value);
   const [particles, setParticles] = useState<Particle[]>([]);
   const [highlightCenter, setHighlightCenter] = useState(SEGMENT_CENTERS[0]);
   const highlightCenterRef = useRef(SEGMENT_CENTERS[0]);
@@ -85,7 +85,7 @@ export default function Stats({ ref, onScrollDown, isGoldenBg }: StatsProps) {
 
   useEffect(() => {
     const isMobileDevice = window.matchMedia("(max-width: 768px)").matches;
-    const thresholdVal = isMobileDevice ? 0.85 : 0.15;
+    const thresholdVal = isMobileDevice ? 0.3 : 0.15;
 
     const observer = new IntersectionObserver(
       ([entry]) => {

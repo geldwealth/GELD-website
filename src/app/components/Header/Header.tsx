@@ -114,13 +114,17 @@ export default function Header() {
     if (webinar) observer.observe(webinar);
     if (socialMedia) observer.observe(socialMedia);
     if (contact) observer.observe(contact);
+    ["how-it-works", "events", "faq"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
 
     return () => observer.disconnect();
   }, [pathname]);
 
   const isLinkActive = (id: string) => activeSection === id;
 
-  const isHeaderDark = (pathname === "/" && (visibleSection === "about" || visibleSection === "socialmedia")) || pathname === "/about";
+  const isHeaderDark = (pathname === "/" && (visibleSection === "about" || visibleSection === "socialmedia" || visibleSection === "faq")) || pathname === "/about";
 
   return (
     <header className={`${styles.header} ${isHeaderDark ? styles.headerDark : ""} ${showHeader ? "" : styles.headerHidden} ${isMobileMenuOpen ? styles.headerMobileOpen : ""}`}>
@@ -165,12 +169,6 @@ export default function Header() {
         >
           Home
         </Link>
-        <Link
-          href="/about"
-          className={`${styles.navLink} ${isLinkActive("about") ? styles.activeNavLink : ""}`}
-        >
-          Why GELD exists
-        </Link>
         <div className={styles.navDropdownWrapper}>
           <Link
             href="/products"
@@ -197,10 +195,10 @@ export default function Header() {
           Fund Managers
         </Link>
         <Link
-          href="/performance"
-          className={`${styles.navLink} ${isLinkActive("performance") ? styles.activeNavLink : ""}`}
+          href="/events"
+          className={`${styles.navLink} ${isLinkActive("events") ? styles.activeNavLink : ""}`}
         >
-          Performance
+          Events
         </Link>
         <Link
           href="/webinar"
@@ -209,22 +207,10 @@ export default function Header() {
           Webinar
         </Link>
         <Link
-          href="/socialmedia"
-          className={`${styles.navLink} ${isLinkActive("socialmedia") ? styles.activeNavLink : ""}`}
-        >
-          Social Media
-        </Link>
-        <Link
           href="/blog"
           className={`${styles.navLink} ${isLinkActive("blog") ? styles.activeNavLink : ""}`}
         >
           Blog
-        </Link>
-        <Link
-          href="/docs"
-          className={`${styles.navLink} ${isLinkActive("docs") ? styles.activeNavLink : ""}`}
-        >
-          Docs(Privacy Policy)
         </Link>
       </nav>
 
@@ -278,13 +264,6 @@ export default function Header() {
           >
             Home
           </Link>
-          <Link
-            href="/about"
-            className={`${styles.mobileNavLink} ${isLinkActive("about") ? styles.activeNavLink : ""}`}
-            onClick={() => setIsMobileMenuOpen(false)}
-          >
-            About us
-          </Link>
           <div className={styles.mobileDropdownWrapper}>
             <Link
               href="/products"
@@ -310,11 +289,11 @@ export default function Header() {
             Fund Managers
           </Link>
           <Link
-            href="/performance"
-            className={`${styles.mobileNavLink} ${isLinkActive("performance") ? styles.activeNavLink : ""}`}
+            href="/events"
+            className={`${styles.mobileNavLink} ${isLinkActive("events") ? styles.activeNavLink : ""}`}
             onClick={() => setIsMobileMenuOpen(false)}
           >
-            Performance
+            Events
           </Link>
           <Link
             href="/webinar"
@@ -324,25 +303,11 @@ export default function Header() {
             Webinar
           </Link>
           <Link
-            href="/socialmedia"
-            className={`${styles.mobileNavLink} ${isLinkActive("socialmedia") ? styles.activeNavLink : ""}`}
-            onClick={() => setIsMobileMenuOpen(false)}
-          >
-            Social Media
-          </Link>
-          <Link
             href="/blog"
             className={`${styles.mobileNavLink} ${isLinkActive("blog") ? styles.activeNavLink : ""}`}
             onClick={() => setIsMobileMenuOpen(false)}
           >
             Blog
-          </Link>
-          <Link
-            href="/docs"
-            className={`${styles.mobileNavLink} ${isLinkActive("docs") ? styles.activeNavLink : ""}`}
-            onClick={() => setIsMobileMenuOpen(false)}
-          >
-            Docs(Privacy Policy)
           </Link>
           <Link
             href={contactPageHref()}

@@ -111,12 +111,12 @@ export const CONTACT_INTENTS: Record<string, ContactIntentConfig> = {
   },
   "algo-trading": {
     id: "algo-trading",
-    emailSubject: "XAlgo Trading Inquiry from {name}",
-    formBadge: "XAlgo Trading",
-    formTitle: "Learn about XAlgo trading",
+    emailSubject: "Algo Trading Inquiry from {name}",
+    formBadge: "Algo Trading",
+    formTitle: "Learn about Algo trading",
     formSubheading: "Research-backed algo strategies on your existing portfolio.",
     messagePlaceholder: "Tell us about your portfolio and what you'd like to achieve...",
-    thankYouTitle: "Thank you for your interest in XAlgo!",
+    thankYouTitle: "Thank you for your interest in Algo!",
     thankYouMessage:
       "Our team will explain how the strategy works and whether it fits your portfolio.",
   },
@@ -144,12 +144,12 @@ export const CONTACT_INTENTS: Record<string, ContactIntentConfig> = {
   },
   shariah: {
     id: "shariah",
-    emailSubject: "Shariyat-Compliant Investment Inquiry from {name}",
-    formBadge: "Shariyat-Compliant Investing",
-    formTitle: "Explore Shariyat-compliant options",
+    emailSubject: "Shariah-Compliant Investment Inquiry from {name}",
+    formBadge: "Shariah-Compliant Investing",
+    formTitle: "Explore Shariah-compliant options",
     formSubheading: "Investments aligned with your values and long-term goals.",
     messagePlaceholder: "Tell us what you're looking for in compliant investing...",
-    thankYouTitle: "Thank you for your interest in Shariyat-compliant investing!",
+    thankYouTitle: "Thank you for your interest in Shariah-compliant investing!",
     thankYouMessage:
       "Our advisors will share suitable options across funds, PMS, and other compliant products.",
   },
@@ -169,11 +169,22 @@ export const CONTACT_INTENTS: Record<string, ContactIntentConfig> = {
     emailSubject: "Expert Call Request from {name}",
     formBadge: "Speak to an Expert",
     formTitle: "Schedule an expert call",
-    formSubheading: "Book time with a GELD wealth manager.",
+    formSubheading: "Book time with the GELD team.",
     messagePlaceholder: "Share your preferred time and what you'd like to discuss...",
     thankYouTitle: "Thank you for requesting an expert call!",
     thankYouMessage:
       "Our wealth managers will contact you shortly to schedule a conversation.",
+  },
+  "wealth-checkup": {
+    id: "wealth-checkup",
+    emailSubject: "Free Wealth Checkup Request from {name}",
+    formBadge: "Free Wealth Checkup",
+    formTitle: "Book your free Wealth Checkup",
+    formSubheading: "What to hold, what to exit, and how your portfolio looks over the next 5 to 10 years.",
+    messagePlaceholder: "Tell us your goals and roughly what you hold today (funds, FDs, stocks, policies)...",
+    thankYouTitle: "Thank you for booking your Wealth Checkup!",
+    thankYouMessage:
+      "Our team will call you shortly to understand your goals and set up your review.",
   },
 };
 
@@ -233,10 +244,10 @@ export function resolveContactIntent(urlIntent?: string | null): string {
 
 export const CATALOG_CONTACT_INTENT: Record<string, string> = {
   "Fixed Income Offerings": "fixed-income",
-  "XAlgo Trading Software": "algo-trading",
+  "Algo Trading Software": "algo-trading",
   "Life & Health Insurance": "insurance",
   "Personal & Professional Loans": "loans",
-  "Shariyat-Compliant Investment Options": "shariah",
+  "Shariah-Compliant Investment Options": "shariah",
 };
 
 export const PRODUCT_TYPE_INTENT: Record<string, string> = {

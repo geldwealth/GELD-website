@@ -95,9 +95,9 @@ const baseSocialMediaPosts: SocialMediaPost[] = [
     embedUrl: "https://www.google.com/maps?q=Lodha%20Signet%2C%20A-618%2C%20Senapati%20Bapat%20Marg%2C%20next%20to%20Kamala%20Mills%2C%20Lower%20Parel%2C%20Mumbai%2C%20Maharashtra%20400013&z=16&output=embed",
     postUrl: "https://www.google.com/maps/place/Geld+Wealth/@19.0030951,72.8298069,17z/data=!4m15!1m8!3m7!1s0x3be7cf5e083751ff:0x534fde02a1584363!2sGeld+Wealth!8m2!3d19.0030951!4d72.8298069!10e1!16s%2Fg%2F11nk84f_7t!3m5!1s0x3be7cf5e083751ff:0x534fde02a1584363!8m2!3d19.0030951!4d72.8298069!16s%2Fg%2F11nk84f_7t?entry=ttu&g_ep=EgoyMDI2MDcwOC4wIKXMDSoASAFQAw%3D%3D",
     title: "Google Map Location",
-    comment: "My portfolio doubled in 2 years! GELD has been a game-changer for my financial goals. Their suggested mix of equity and debt consistently outperformed benchmarks.",
+    comment: "Read what our clients say about working with GELD on Google.",
     name: "Geld Wealth",
-    role: "4.8 ★★★★★ (11 Google reviews) • Financial consultant in Mumbai",
+    role: "4.9 ★★★★★ (20 Google reviews) • Financial consultant in Mumbai",
     profileUrl: "https://www.google.com/maps/place/Geld+Wealth/@19.0030951,72.8298069,17z/data=!4m15!1m8!3m7!1s0x3be7cf5e083751ff:0x534fde02a1584363!2sGeld+Wealth!8m2!3d19.0030951!4d72.8298069!10e1!16s%2Fg%2F11nk84f_7t!3m5!1s0x3be7cf5e083751ff:0x534fde02a1584363!8m2!3d19.0030951!4d72.8298069!16s%2Fg%2F11nk84f_7t?entry=ttu&g_ep=EgoyMDI2MDcwOC4wIKXMDSoASAFQAw%3D%3D",
     platform: "google",
   }
@@ -488,13 +488,13 @@ export default function SocialMedia({
                           <div className={styles.googleCardHeader}>
                             <h4 className={styles.googleCardTitle}>{t.name}</h4>
                             <div className={styles.googleCardRatingRow}>
-                              <span className={styles.ratingNum}>4.8</span>
+                              <span className={styles.ratingNum}>4.9</span>
                               <div className={styles.stars}>
                                 {"★★★★★".split("").map((star, idx) => (
                                   <span key={idx} className={styles.star}>★</span>
                                 ))}
                               </div>
-                              <span className={styles.reviewsCount}>11 reviews</span>
+                              <span className={styles.reviewsCount}>20 reviews</span>
                             </div>
                             <p className={styles.googleCardCategory}>Financial consultant in Mumbai, Maharashtra</p>
                           </div>

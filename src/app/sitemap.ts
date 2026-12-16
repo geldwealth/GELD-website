@@ -34,6 +34,7 @@ const staticRoutes: {
   { path: "/docs", changeFrequency: "monthly", priority: 0.6 },
   { path: "/webinar", changeFrequency: "weekly", priority: 0.7 },
   { path: "/socialmedia", changeFrequency: "weekly", priority: 0.5 },
+  { path: "/events", changeFrequency: "monthly", priority: 0.6 },
   { path: "/contact", changeFrequency: "yearly", priority: 0.7 },
 ];
 

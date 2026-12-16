@@ -20,6 +20,9 @@ const SocialMedia = dynamic(() => import("../SocialMedia/SocialMedia"), {
   ssr: false,
 });
 const Contact = dynamic(() => import("../Contact/Contact"), { ssr: false });
+const HowItWorks = dynamic(() => import("../HomeSections/HowItWorks"), { ssr: false });
+const InTheRoom = dynamic(() => import("../HomeSections/InTheRoom"), { ssr: false });
+const HomeFAQ = dynamic(() => import("../HomeSections/HomeFAQ"), { ssr: false });
 
 export default function HomeClient({
   webinarPoster,
@@ -34,6 +37,9 @@ export default function HomeClient({
   const webinarRef = useRef<HTMLElement>(null);
   const socialMediaRef = useRef<HTMLElement>(null);
   const contactRef = useRef<HTMLElement>(null);
+  const howRef = useRef<HTMLElement>(null);
+  const roomRef = useRef<HTMLElement>(null);
+  const faqRef = useRef<HTMLElement>(null);
 
   const scrollTo = (ref: React.RefObject<HTMLElement | null>) => {
     if (ref.current) {
@@ -72,7 +78,11 @@ export default function HomeClient({
       </div>
 
       <div id="about" className={`${styles.fullSection} deferredSection`}>
-        <About ref={aboutRef} onScrollDown={() => scrollTo(productsRef)} />
+        <About ref={aboutRef} onScrollDown={() => scrollTo(howRef)} />
+      </div>
+
+      <div id="how-it-works" className={`${styles.fullSection} deferredSection`}>
+        <HowItWorks ref={howRef} onScrollDown={() => scrollTo(productsRef)} />
       </div>
 
       <div id="products" className={`${styles.fullSection} deferredSection`}>
@@ -80,7 +90,11 @@ export default function HomeClient({
       </div>
 
       <div id="stats" className={`${styles.fullSection} deferredSection`}>
-        <Stats ref={statsRef} isGoldenBg onScrollDown={() => scrollTo(webinarRef)} />
+        <Stats ref={statsRef} isGoldenBg onScrollDown={() => scrollTo(roomRef)} />
+      </div>
+
+      <div id="events" className={`${styles.fullSection} deferredSection`}>
+        <InTheRoom ref={roomRef} onScrollDown={() => scrollTo(webinarRef)} />
       </div>
 
       <div id="webinar" className={`${styles.fullSection} deferredSection`}>
@@ -96,9 +110,13 @@ export default function HomeClient({
       <div id="socialmedia" className={`${styles.fullSection} deferredSection`}>
         <SocialMedia
           ref={socialMediaRef}
-          onScrollDown={() => scrollTo(contactRef)}
+          onScrollDown={() => scrollTo(faqRef)}
           latest={latestSocial}
         />
+      </div>
+
+      <div id="faq" className={`${styles.fullSection} deferredSection`}>
+        <HomeFAQ ref={faqRef} onScrollDown={() => scrollTo(contactRef)} />
       </div>
 
       <div id="contact" className={`${styles.fullSection} deferredSection`}>
