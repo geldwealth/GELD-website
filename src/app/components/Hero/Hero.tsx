@@ -23,7 +23,7 @@ const SERVICES = [
   "Wealth preservation",
 ];
 
-const PLAN = ["Stocks & mutual funds", "Private equity", "Fixed income", "Insurance", "Loans", "and more"];
+const PLAN = ["Stocks & mutual funds", "Private equity", "Fixed income", "Insurance", "Loans & more"];
 
 export default function Hero() {
   return (
@@ -65,9 +65,8 @@ export default function Hero() {
             {PLAN.map((p, i) => (
               <React.Fragment key={p}>
                 <li className={styles.planTag}>{p}</li>
-                {/* Even rows, so "and more" never sits alone: 3 + 3 on wide screens, 2 + 2 + 2 on phones */}
-                {i === 2 && <li className={`${styles.planBreak} ${styles.planBreakWide}`} aria-hidden="true" />}
-                {(i === 1 || i === 3) && <li className={`${styles.planBreak} ${styles.planBreakNarrow}`} aria-hidden="true" />}
+                {/* only used when the tags don't fit on one line (phones, small laptops) */}
+                {i === 1 && <li className={styles.planBreak} aria-hidden="true" />}
               </React.Fragment>
             ))}
           </ul>
