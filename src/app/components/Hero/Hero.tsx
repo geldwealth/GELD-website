@@ -13,11 +13,14 @@ const MANAGERS = [
   { name: "Shailesh Saraf", src: "/ShaileshSaraf.jpg" },
 ];
 
-// Planning services, shown two per line (same as page 1 of the Geld Profile PDF).
-const SERVICES: [string, string][] = [
-  ["Wealth planning", "Retirement planning"],
-  ["Estate planning", "Succession planning"],
-  ["Tax-efficient investing", "Wealth preservation"],
+// Planning services: three per line on wider screens, two per line on phones.
+const SERVICES = [
+  "Wealth planning",
+  "Retirement planning",
+  "Estate planning",
+  "Succession planning",
+  "Tax-efficient investing",
+  "Wealth preservation",
 ];
 
 const PLAN = ["Stocks & mutual funds", "Private equity", "Fixed income", "Insurance", "Loans", "and more"];
@@ -37,12 +40,23 @@ export default function Hero() {
           </span>
         </p>
         <ul className={styles.services} aria-label="What we plan with you">
-          {SERVICES.map(([a, b]) => (
-            <li key={a} className={styles.servicePair}>
-              <span>{a}</span>
-              <span className={styles.serviceDot} aria-hidden="true" />
-              <span>{b}</span>
-            </li>
+          {SERVICES.map((s, i) => (
+            <React.Fragment key={s}>
+              {i === 3 && <li className={`${styles.serviceBreak} ${styles.serviceBreakWide}`} aria-hidden="true" />}
+              {(i === 2 || i === 4) && <li className={`${styles.serviceBreak} ${styles.serviceBreakNarrow}`} aria-hidden="true" />}
+              <li
+                className={[
+                  styles.service,
+                  i === 0 && styles.serviceFirst,
+                  i === 3 && styles.serviceRowWide,
+                  (i === 2 || i === 4) && styles.serviceRowNarrow,
+                ]
+                  .filter(Boolean)
+                  .join(" ")}
+              >
+                {s}
+              </li>
+            </React.Fragment>
           ))}
         </ul>
         <div className={styles.plan}>

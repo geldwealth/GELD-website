@@ -782,18 +782,38 @@
   margin: 0;
   padding: 0;
   display: flex;
-  flex-direction: column;
-  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+  row-gap: 0;
   font-family: var(--font-display), var(--font-sans-fallback);
   font-weight: 600;
-  font-size: 19px;
+  font-size: clamp(16px, 1.45vw, 18px);
   line-height: 1.3;
   color: #15130F;
   opacity: 0;
   animation: fadeInUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.36s forwards;
 }
-.servicePair { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; }
-.serviceDot { flex: none; width: 7px; height: 7px; background: #C9A84C; transform: rotate(45deg); }
+.service { display: inline-flex; align-items: center; margin: 3px 0; white-space: nowrap; }
+/* gold diamond before every service except the first one on each line */
+.service::before {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin: 0 14px;
+  background: #C9A84C;
+  transform: rotate(45deg);
+}
+.serviceFirst::before { display: none; }
+.serviceBreak { display: none; flex-basis: 100%; height: 0; margin: 0; padding: 0; }
+@media (min-width: 769px) {
+  .serviceBreakWide { display: block; }
+  .serviceRowWide::before { display: none; }
+}
+@media (max-width: 768px) {
+  .serviceBreakNarrow { display: block; }
+  .serviceRowNarrow::before { display: none; }
+}
 
 .plan {
   display: flex;
@@ -830,25 +850,31 @@
 }
 
 @media (max-width: 1024px) {
-  .services { align-items: center; }
-  .servicePair { justify-content: center; }
+  .services { justify-content: center; }
   .plan { align-items: center; }
   .planTags { justify-content: center; }
 }
 @media (max-width: 768px) {
   .tagline { font-size: 24px; max-width: 360px; }
-  .services { font-size: clamp(14px, 4.3vw, 18px); gap: 4px; }
-  .servicePair { gap: 4px 10px; }
+  .services { font-size: clamp(14px, 4.3vw, 18px); }
+  .service { margin: 2px 0; }
+  .service::before { margin: 0 10px; }
   .planLabel { font-size: 12px; }
   .planTags { column-gap: 8px; }
   .planTag { font-size: 14px; padding: 6px 14px; margin: 4px 0; }
 }
 @media (max-height: 760px) and (min-width: 769px) {
   .tagline { font-size: 24px; }
-  .services { font-size: 17px; gap: 4px; }
+  .services { font-size: clamp(16px, 1.4vw, 17px); }
+  .service { margin: 2px 0; }
   .plan { gap: 5px; }
   .planTag { font-size: 14px; padding: 5px 14px; }
 }
+/* Breathing room under the header: the hero used to start only ~10px below it on laptop screens */
+@media (max-height: 760px) and (min-width: 769px) {
+  .hero { padding-top: 56px; padding-bottom: 20px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .tagline,
   .services,
