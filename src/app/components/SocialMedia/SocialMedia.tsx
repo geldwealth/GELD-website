@@ -13,6 +13,8 @@ import type { LatestSocial } from "../../lib/socialPosts";
 interface SocialMediaPost {
   embedUrl: string;
   imageUrl?: string;
+  // Shown on phones instead of imageUrl (there the cover is landscape, not portrait).
+  mobileImageUrl?: string;
   focus?: string;
   postUrl: string;
   title: string;
@@ -70,6 +72,19 @@ const AUTOPLAY_MS = 8000;
 const DRAG_THRESHOLD = 6;
 
 const baseSocialMediaPosts: SocialMediaPost[] = [
+  {
+    embedUrl: "https://www.youtube.com/embed/iLcpbDDPbLU",
+    imageUrl: "/social/ndtv-habitat-anil-jha-portrait.jpg",
+    mobileImageUrl: "/social/ndtv-habitat-anil-jha.jpg",
+    focus: "50% 25%",
+    postUrl: "https://www.youtube.com/watch?v=iLcpbDDPbLU",
+    title: "Anil Jha on NDTV Profit",
+    comment: "EMI shouldn't be more than 30-35% of your net income.",
+    name: "Anil Jha on NDTV Profit",
+    role: "The Habitat, with Vishal Bhargava",
+    profileUrl: "https://www.youtube.com/watch?v=iLcpbDDPbLU",
+    platform: "youtube",
+  },
   {
     embedUrl: "https://www.instagram.com/reel/DgzkrE4RtZj/embed/",
     imageUrl: "https://cdn.sanity.io/images/rg4sn4ug/production/79a725319b73c60d0e2311870dae9de956f2d0f9-810x1438.jpg",
@@ -250,8 +265,9 @@ export default function SocialMedia({
     };
   }, [activeRef]);
 
-  // "In view" means most of the section is on screen. The slider opens on
-  // Instagram every time someone arrives here, and only moves on while they watch.
+  // "In view" means most of the section is on screen. The slider opens on the
+  // first card (the NDTV Profit interview, then Instagram) every time someone
+  // arrives here, and only moves on while they watch.
   const [inView, setInView] = useState(false);
   useEffect(() => {
     const current = activeRef.current;
@@ -282,8 +298,8 @@ export default function SocialMedia({
     [n]
   );
 
-  // Open on Instagram (the first card) whenever the section comes into view,
-  // and autoplay only while it stays in view, so LinkedIn never shows first.
+  // Open on the first card (the NDTV Profit interview) whenever the section comes
+  // into view, and autoplay only while it stays in view, so LinkedIn never shows first.
   useEffect(() => {
     if (!inView) return;
     goTo(0);
@@ -434,6 +450,16 @@ export default function SocialMedia({
           <div className={styles.deck}>
             {socialMediaPosts.map((t, i) => {
               const isActive = i === activeModIndex;
+              const cover = t.imageUrl ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={t.imageUrl}
+                  alt={t.comment}
+                  className={styles.socialImage}
+                  style={{ objectPosition: t.focus || (t.platform === "instagram" ? "50% 30%" : "top center") }}
+                  loading="lazy"
+                />
+              ) : null;
               return (
                 <article
                   key={i}
@@ -443,7 +469,7 @@ export default function SocialMedia({
                   onClick={() => handleCardClick(i, isActive)}
                 >
                   <div className={styles.cardInner}>
-                    <div className={`${styles.media} ${t.platform === "instagram" ? styles.mediaReel : ""}`}>
+                    <div className={`${styles.media} ${t.platform === "instagram" ? styles.mediaReel : ""} ${t.platform === "youtube" ? styles.mediaWide : ""}`}>
                       {t.platform === "google" ? (
                         <iframe
                           title="Geld Wealth Google Maps Office Location"
@@ -455,16 +481,16 @@ export default function SocialMedia({
                         />
                       ) : t.imageUrl ? (
                         <>
-                          {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img
-                            src={t.imageUrl}
-                            alt={t.comment}
-                            className={styles.socialImage}
-                            style={{ objectPosition: t.focus || (t.platform === "instagram" ? "50% 30%" : "top center") }}
-                            loading="lazy"
-                          />
-                          {t.platform === "instagram" && (
-                            <span className={styles.playBadge} aria-hidden="true">
+                          {t.mobileImageUrl ? (
+                            <picture className={styles.picture}>
+                              <source media="(max-width: 768px)" srcSet={t.mobileImageUrl} />
+                              {cover}
+                            </picture>
+                          ) : (
+                            cover
+                          )}
+                          {(t.platform === "instagram" || t.platform === "youtube") && (
+                            <span className={`${styles.playBadge} ${t.platform === "youtube" ? styles.playBadgeCorner : ""}`} aria-hidden="true">
                               <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="8 5 19 12 8 19 8 5" /></svg>
                             </span>
                           )}
@@ -496,7 +522,7 @@ export default function SocialMedia({
                           <polyline points="15 3 21 3 21 9" />
                           <line x1="10" y1="14" x2="21" y2="3" />
                         </svg>
-                        <span className={styles.hintText}>{t.platform === "google" ? "View Map" : "View Post"}</span>
+                        <span className={styles.hintText}>{t.platform === "google" ? "View Map" : t.platform === "youtube" ? "Watch on YouTube" : "View Post"}</span>
                       </div>
                       <div className={styles.iframeOverlay}></div>
                     </div>
