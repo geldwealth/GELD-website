@@ -1172,4 +1172,14 @@
     height: auto;
     aspect-ratio: 16 / 9;
   }
+
+  /* On phones the slider arrows sit at the bottom corners, so the play button goes top left. */
+  .playBadgeCorner {
+    right: auto;
+    bottom: auto;
+    left: 12px;
+    top: 12px;
+    width: 42px;
+    height: 42px;
+  }
 }
