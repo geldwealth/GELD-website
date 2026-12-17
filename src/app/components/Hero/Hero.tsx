@@ -48,8 +48,13 @@ export default function Hero() {
         <div className={styles.plan}>
           <span className={styles.planLabel}>All in one plan</span>
           <ul className={styles.planTags}>
-            {PLAN.map((p) => (
-              <li key={p} className={styles.planTag}>{p}</li>
+            {PLAN.map((p, i) => (
+              <React.Fragment key={p}>
+                <li className={styles.planTag}>{p}</li>
+                {/* Even rows, so "and more" never sits alone: 3 + 3 on wide screens, 2 + 2 + 2 on phones */}
+                {i === 2 && <li className={`${styles.planBreak} ${styles.planBreakWide}`} aria-hidden="true" />}
+                {(i === 1 || i === 3) && <li className={`${styles.planBreak} ${styles.planBreakNarrow}`} aria-hidden="true" />}
+              </React.Fragment>
             ))}
           </ul>
         </div>
