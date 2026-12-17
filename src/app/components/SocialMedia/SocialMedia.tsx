@@ -79,7 +79,8 @@ const baseSocialMediaPosts: SocialMediaPost[] = [
     focus: "50% 25%",
     postUrl: "https://www.youtube.com/watch?v=iLcpbDDPbLU",
     title: "Anil Jha on NDTV Profit",
-    comment: "EMI shouldn't be more than 30-35% of your net income.",
+    // Non-breaking spaces keep "30 to 35%" on one line.
+    comment: "EMI shouldn't be more than 30\u00a0to\u00a035% of your net income.",
     name: "Anil Jha on NDTV Profit",
     role: "The Habitat, with Vishal Bhargava",
     profileUrl: "https://www.youtube.com/watch?v=iLcpbDDPbLU",
