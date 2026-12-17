@@ -761,3 +761,95 @@
   .facesCard { padding: 22px; gap: 14px; }
   .face { width: 60px; height: 60px; }
 }
+
+/* ---------- Tagline, planning services and "All in one plan" tags (match page 1 of the Geld Profile PDF) ---------- */
+.tagline {
+  margin: 0;
+  font-family: var(--font-display), var(--font-sans-fallback);
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 1.2;
+  letter-spacing: -0.3px;
+  color: #15130F;
+  opacity: 0;
+  animation: fadeInUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
+}
+.taglineKeep { white-space: nowrap; }
+.taglineGold { color: #7A5D17; }
+
+.services {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-family: var(--font-display), var(--font-sans-fallback);
+  font-weight: 600;
+  font-size: 19px;
+  line-height: 1.3;
+  color: #15130F;
+  opacity: 0;
+  animation: fadeInUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.36s forwards;
+}
+.servicePair { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; }
+.serviceDot { flex: none; width: 7px; height: 7px; background: #C9A84C; transform: rotate(45deg); }
+
+.plan {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 2px;
+  opacity: 0;
+  animation: fadeInUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.42s forwards;
+}
+.planLabel {
+  font-family: var(--font-display), var(--font-sans-fallback);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #57503F;
+}
+.planTags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.planTag {
+  padding: 7px 16px;
+  border: 1px solid #C9A84C;
+  border-radius: 999px;
+  background: #FFFDF6;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: #15130F;
+  white-space: nowrap;
+}
+
+@media (max-width: 1024px) {
+  .services { align-items: center; }
+  .servicePair { justify-content: center; }
+  .plan { align-items: center; }
+  .planTags { justify-content: center; }
+}
+@media (max-width: 768px) {
+  .tagline { font-size: 24px; max-width: 360px; }
+  .services { font-size: clamp(14px, 4.3vw, 18px); gap: 4px; }
+  .servicePair { gap: 4px 10px; }
+  .planLabel { font-size: 12px; }
+  .planTags { gap: 8px; }
+  .planTag { font-size: 14px; padding: 6px 14px; }
+}
+@media (max-height: 760px) and (min-width: 769px) {
+  .tagline { font-size: 24px; }
+  .services { font-size: 17px; gap: 4px; }
+  .plan { gap: 10px; }
+  .planTag { font-size: 14px; padding: 5px 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tagline,
+  .services,
+  .plan {
+    opacity: 1;
+    animation: none;
+    transform: none;
+  }
+}

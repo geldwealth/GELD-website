@@ -13,6 +13,15 @@ const MANAGERS = [
   { name: "Shailesh Saraf", src: "/ShaileshSaraf.jpg" },
 ];
 
+// Planning services, shown two per line (same as page 1 of the Geld Profile PDF).
+const SERVICES: [string, string][] = [
+  ["Wealth planning", "Retirement planning"],
+  ["Estate planning", "Succession planning"],
+  ["Tax-efficient investing", "Wealth preservation"],
+];
+
+const PLAN = ["Stocks & mutual funds", "Private equity", "Fixed income", "Insurance", "Loans", "and more"];
+
 export default function Hero() {
   return (
     <main className={styles.hero}>
@@ -21,10 +30,29 @@ export default function Hero() {
           Steady <span className={styles.serifText}> Advice.</span>
           <span className={styles.subtitleRow}>Every Market</span>
         </h1>
-        <p className={styles.subtitle}>
-          One clear plan for all your money, with access to India&apos;s top fund
-          managers. From a team you can actually meet.
+        <p className={styles.tagline}>
+          Helping you invest in{" "}
+          <span className={styles.taglineKeep}>
+            India&apos;s <span className={styles.taglineGold}>golden era.</span>
+          </span>
         </p>
+        <ul className={styles.services} aria-label="What we plan with you">
+          {SERVICES.map(([a, b]) => (
+            <li key={a} className={styles.servicePair}>
+              <span>{a}</span>
+              <span className={styles.serviceDot} aria-hidden="true" />
+              <span>{b}</span>
+            </li>
+          ))}
+        </ul>
+        <div className={styles.plan}>
+          <span className={styles.planLabel}>All in one plan</span>
+          <ul className={styles.planTags}>
+            {PLAN.map((p) => (
+              <li key={p} className={styles.planTag}>{p}</li>
+            ))}
+          </ul>
+        </div>
         <div className={styles.heroActions}>
           <div className={styles.primaryCtaWrapper}>
             <div className={styles.primaryCtaGlow}></div>
