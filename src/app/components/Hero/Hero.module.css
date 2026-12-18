@@ -890,6 +890,11 @@
   .service { margin: 2px 0; }
   .planTag { font-size: 13px; padding: 4px 11px; }
 }
+/* With the menu on its own row, the header already gives the title space on laptop screens */
+@media (max-height: 760px) and (min-width: 1241px) {
+  .hero { padding-top: 22px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .tagline,
   .services,

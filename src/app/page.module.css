@@ -97,3 +97,11 @@
 @media (max-height: 760px) and (min-width: 769px) {
   .heroBand > .wrapper { padding-top: 84px; }
 }
+
+/* Room for the two-row desktop header (menu sits below the logo from 1241px) */
+@media (min-width: 1241px) {
+  .heroBand > .wrapper { padding-top: 144px; }
+}
+@media (min-width: 1241px) and (max-height: 760px) {
+  .heroBand > .wrapper { padding-top: 136px; }
+}

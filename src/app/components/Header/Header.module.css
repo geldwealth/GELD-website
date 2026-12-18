@@ -600,3 +600,22 @@
 .headerDark .mobileSublink:hover {
   color: #15130F !important;
 }
+
+/* Desktop (1241px+): logo and "Contact us" on the top row, the menu on its own row below them */
+@media (min-width: 1241px) {
+  .header {
+    height: auto;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "logo actions"
+      "nav nav";
+    row-gap: 10px;
+    margin-top: 20px;
+  }
+  .logoLink { grid-area: logo; justify-self: start; }
+  .headerActions { grid-area: actions; }
+  .nav { grid-area: nav; justify-self: center; gap: 24px; padding: 11px 28px; }
+  .navLink { font-size: 16px; }
+  /* the header is taller now, so hide it further up when scrolling down */
+  .headerHidden { transform: translateY(-180px) !important; }
+}

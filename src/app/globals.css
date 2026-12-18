@@ -53,6 +53,13 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Desktop header has two rows (logo row + menu row), so pages leave more room under it */
+@media (min-width: 1241px) {
+  :root {
+    --header-clearance: 140px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
